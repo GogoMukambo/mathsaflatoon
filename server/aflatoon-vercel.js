@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const aflatoonDb = require("./aflatoon-db");
 const razorpay = require("./razorpay");
+const email = require("./email");
 
 const SESSION_SECONDS = 60 * 60 * 24 * 30;
 
@@ -115,6 +116,7 @@ async function handleGooglePost(req, res) {
     const body = requestBody(req);
     const profile = await verifyGoogle(body.credential);
     const account = await aflatoonDb.loginWithGoogle(profile);
+    await email.notifyNewSignup(account);
     json(
       res,
       200,

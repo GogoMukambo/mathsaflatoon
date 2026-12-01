@@ -182,6 +182,49 @@ function welcomeCourseEmail({ name, courseId, courseUrl }) {
   };
 }
 
+const NEW_USER_NOTICE = "mukambo.gogo@gmail.com";
+
+function newUserSignupEmail({ name, userEmail }) {
+  const who = String(name || "").trim() || "New learner";
+  const address = String(userEmail || "").trim() || "unknown";
+  const stamp = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+  const text = [
+    "A new user logged in to Maths Aflatoon.",
+    "",
+    "Name: " + who,
+    "Email: " + address,
+    "Time: " + stamp + " IST",
+  ].join("\n");
+  const html =
+    "<div style=\"font-family:Nunito,Arial,sans-serif;line-height:1.5;color:#0f172a\">" +
+    "<h2 style=\"font-family:Fredoka,Arial,sans-serif;color:#4f46e5;margin:0 0 12px\">New Maths Aflatoon login</h2>" +
+    "<p>A new user just logged in to the website.</p>" +
+    "<p><strong>Name:</strong> " + escapeHtml(who) + "<br>" +
+    "<strong>Email:</strong> " + escapeHtml(address) + "<br>" +
+    "<strong>Time:</strong> " + escapeHtml(stamp) + " IST</p>" +
+    "</div>";
+  return {
+    subject: "New Maths Aflatoon user — " + address,
+    text,
+    html,
+  };
+}
+
+async function notifyNewSignup(account) {
+  if (!account || !account.isNew) return;
+  try {
+    const mail = newUserSignupEmail({ name: account.name, userEmail: account.email });
+    await sendMail({
+      to: NEW_USER_NOTICE,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
+    });
+  } catch (err) {
+    console.error("New user notice failed:", err && err.message ? err.message : err);
+  }
+}
+
 function escapeHtml(value) {
   return String(value || "")
     .replace(/&/g, "&amp;")
@@ -197,5 +240,6 @@ module.exports = {
   courseLabel,
   focusTempEmail,
   welcomeCourseEmail,
+  notifyNewSignup,
   publicBaseUrl,
 };

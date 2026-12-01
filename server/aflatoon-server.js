@@ -2,6 +2,7 @@ const fs = require("fs");
 const http = require("http");
 const path = require("path");
 const aflatoonDb = require("./aflatoon-db");
+const email = require("./email");
 
 const ROOT = path.resolve(__dirname, "..", "docs");
 const PORT = Number(process.env.PORT) || 5180;
@@ -121,6 +122,7 @@ async function handleApi(req, res) {
     const body = await readBody(req);
     const profile = await verifyGoogle(body.credential);
     const account = await aflatoonDb.loginWithGoogle(profile);
+    await email.notifyNewSignup(account);
     sendJson(res, 200, {
       email: account.email,
       name: account.name,

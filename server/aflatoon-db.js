@@ -131,6 +131,7 @@ async function loginWithGoogle(profile) {
   }
   const stamp = now();
   let account = await one("SELECT id FROM aflatoon.accounts WHERE google_sub = $1", [sub]);
+  let isNew = false;
   if (!account) {
     const accountId = id("gg");
     await query(
@@ -138,6 +139,7 @@ async function loginWithGoogle(profile) {
       [accountId, sub, email, name, stamp, stamp]
     );
     account = { id: accountId };
+    isNew = true;
   } else {
     await query(
       "UPDATE aflatoon.accounts SET email = $1, name = $2, updated_at = $3 WHERE id = $4",
@@ -150,7 +152,7 @@ async function loginWithGoogle(profile) {
     [token, account.id, stamp, expiresAt()]
   );
   const extras = await accountExtras(account.id);
-  return { token: token, email: email, name: name, pinHash: extras.pinHash, progress: extras.progress };
+  return { token: token, email: email, name: name, isNew: isNew, pinHash: extras.pinHash, progress: extras.progress };
 }
 
 function safeProgress(payload) {

@@ -216,6 +216,7 @@ async function handleApi(req, res, url) {
       sub: profile.sub,
       name: [profile.firstName, profile.surname].filter(Boolean).join(" "),
     });
+    await email.notifyNewSignup(account);
     sendJson(res, 200, {
       email: account.email,
       name: account.name,
