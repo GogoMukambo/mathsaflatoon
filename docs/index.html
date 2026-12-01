@@ -1031,7 +1031,16 @@
             color: #1c1917;
         }
         #certificateModal {
-            overflow: hidden;
+            overflow: hidden !important;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            overscroll-behavior: none;
+        }
+        #certificateModal > .liquid-glass {
+            width: 100%;
+            height: min(100dvh - 1.5rem, 920px);
+            max-height: calc(100dvh - 1.5rem);
         }
         #certificatePrintableArea {
             position: relative;
@@ -3079,8 +3088,8 @@
 
     <!-- MODAL 2: OFFICIAL COURSE GRADUATION CERTIFICATE & OVERALL AVERAGE MEDAL   -->
     <!-- ========================================================================= -->
-    <div id="certificateModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-3 overflow-hidden">
-        <div class="liquid-glass rounded-3xl w-full max-w-4xl h-[calc(100dvh-1rem)] max-h-[calc(100dvh-1rem)] p-3 sm:p-4 flex flex-col gap-2 overflow-hidden">
+    <div id="certificateModal" class="hidden fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4 overflow-hidden no-print" role="dialog" aria-modal="true" aria-labelledby="certProgressStatusTitle" onclick="if(event.target===this)app.closeCertificateModal()">
+        <div class="liquid-glass rounded-3xl w-full max-w-4xl h-[min(100dvh-1.5rem,920px)] max-h-[calc(100dvh-1.5rem)] p-3 sm:p-4 flex flex-col gap-2 overflow-hidden" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between gap-2 shrink-0 no-print">
                 <div class="min-w-0">
                     <div class="font-heading font-bold text-base sm:text-lg text-slate-900 truncate">Certificate</div>
@@ -6047,17 +6056,23 @@
                 });
             },
 
+            certificateCourseIds() {
+                const ids = ['beginner', 'foundation', 'advanced'].filter((cid) => {
+                    if (this.isCoursePaid(cid)) return true;
+                    const stats = this.getCourseMedalStats(cid);
+                    return !!(stats && stats.completed >= 60);
+                });
+                if (ids.length) return ids;
+                return [this.state.activeCourse || 'foundation'];
+            },
+
             resolveCertViewCourse() {
-                const earned = this.getEarnedCertificateCourses();
-                if (earned.length) {
-                    if (!earned.includes(this.certViewCourse)) {
-                        this.certViewCourse = earned.includes(this.state.activeCourse)
-                            ? this.state.activeCourse
-                            : earned[0];
-                    }
-                    return this.certViewCourse;
+                const ids = this.certificateCourseIds();
+                if (!ids.includes(this.certViewCourse)) {
+                    this.certViewCourse = ids.includes(this.state.activeCourse)
+                        ? this.state.activeCourse
+                        : ids[0];
                 }
-                this.certViewCourse = this.state.activeCourse || 'foundation';
                 return this.certViewCourse;
             },
 
@@ -6067,29 +6082,29 @@
                 const prevBtn = document.getElementById('certPrevBtn');
                 const nextBtn = document.getElementById('certNextBtn');
                 if (!row || !label || !prevBtn || !nextBtn) return;
-                const earned = this.getEarnedCertificateCourses();
-                if (earned.length <= 1) {
+                const ids = this.certificateCourseIds();
+                if (ids.length <= 1) {
                     row.classList.add('hidden');
                     row.classList.remove('flex');
                     return;
                 }
                 const cid = this.resolveCertViewCourse();
-                const idx = Math.max(0, earned.indexOf(cid));
+                const idx = Math.max(0, ids.indexOf(cid));
                 const meta = COURSE_CATALOG[cid];
                 row.classList.remove('hidden');
                 row.classList.add('flex');
-                label.textContent = (meta ? meta.name : cid) + ' · ' + (idx + 1) + ' of ' + earned.length;
+                label.textContent = (meta ? meta.name : cid) + ' · ' + (idx + 1) + ' of ' + ids.length;
                 prevBtn.disabled = false;
                 nextBtn.disabled = false;
             },
 
             shiftCertificate(delta) {
-                const earned = this.getEarnedCertificateCourses();
-                if (earned.length < 2) return;
-                let idx = earned.indexOf(this.resolveCertViewCourse());
+                const ids = this.certificateCourseIds();
+                if (ids.length < 2) return;
+                let idx = ids.indexOf(this.resolveCertViewCourse());
                 if (idx < 0) idx = 0;
-                idx = (idx + (delta || 0) + earned.length) % earned.length;
-                this.certViewCourse = earned[idx];
+                idx = (idx + (delta || 0) + ids.length) % ids.length;
+                this.certViewCourse = ids[idx];
                 this.renderCertificateContent();
             },
 
@@ -9490,6 +9505,9 @@
                 }
                 this.certViewCourse = null;
                 this.renderCertificateContent();
+                this._certScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+                document.documentElement.classList.add('cert-popup-open');
+                document.body.style.top = (-this._certScrollY) + 'px';
                 document.getElementById('certificateModal').classList.remove('hidden');
             },
 
@@ -9501,7 +9519,12 @@
             },
 
             closeCertificateModal() {
-                document.getElementById('certificateModal').classList.add('hidden');
+                const modal = document.getElementById('certificateModal');
+                if (modal) modal.classList.add('hidden');
+                const wasOpen = document.documentElement.classList.contains('cert-popup-open');
+                document.documentElement.classList.remove('cert-popup-open');
+                document.body.style.top = '';
+                if (wasOpen) window.scrollTo(0, this._certScrollY || 0);
             },
 
             renderCertificateContent() {
@@ -9813,6 +9836,26 @@
             overflow-y: auto !important;
             -webkit-overflow-scrolling: touch;
         }
+        /* Certificate popup covers the course list and stops the page behind it from scrolling */
+        html.cert-popup-open,
+        html[data-platform="phone"].cert-popup-open,
+        html[data-platform="tablet"].cert-popup-open,
+        html[data-app="android"].cert-popup-open,
+        html.cert-popup-open body,
+        html[data-platform="phone"].cert-popup-open body,
+        html[data-platform="tablet"].cert-popup-open body,
+        html[data-app="android"].cert-popup-open body {
+            overflow: hidden !important;
+            height: 100dvh !important;
+            max-height: 100dvh !important;
+            overscroll-behavior: none !important;
+        }
+        html.cert-popup-open body {
+            position: fixed !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+        }
         html[data-platform="phone"] header,
         html[data-platform="tablet"] header,
         html[data-app="android"] header {
@@ -9892,9 +9935,6 @@
             flex: none !important;
             overflow: visible !important;
         }
-        html[data-platform="phone"] #certificateModal,
-        html[data-platform="tablet"] #certificateModal,
-        html[data-app="android"] #certificateModal,
         html[data-platform="phone"] #childManagerModal,
         html[data-platform="tablet"] #childManagerModal,
         html[data-app="android"] #childManagerModal,
@@ -9904,12 +9944,19 @@
             overflow-y: auto;
             align-items: flex-start;
         }
+        html[data-platform="phone"] #certificateModal,
+        html[data-platform="tablet"] #certificateModal,
+        html[data-app="android"] #certificateModal {
+            overflow: hidden !important;
+            align-items: center;
+            overscroll-behavior: none;
+        }
         html[data-platform="phone"] #certificateModal > .liquid-glass,
         html[data-platform="tablet"] #certificateModal > .liquid-glass,
         html[data-app="android"] #certificateModal > .liquid-glass {
-            height: auto;
-            max-height: none;
-            overflow: visible;
+            height: min(100dvh - 1.5rem, 920px) !important;
+            max-height: calc(100dvh - 1.5rem) !important;
+            overflow: hidden !important;
         }
 
         html[data-platform="phone"] #homeView h1 { font-size: 1.85rem; line-height: 1.12; }
