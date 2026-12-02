@@ -5097,6 +5097,33 @@
             return val;
         }
 
+        function lessonConceptLead(dayData, featuredProblem) {
+            const steps = (dayData && dayData.visualSteps) || [];
+            const problem = String(featuredProblem || '').replace(/\s*=\s*\?\s*$/, '').trim();
+            const chain = [];
+            const seen = {};
+            steps.forEach((step, i) => {
+                const val = String((step && step.val) || '').trim();
+                const isLast = i === steps.length - 1;
+                const pieces = [];
+                if (val) pieces.push(val);
+                if (isLast) {
+                    const ans = extractLessonAnswer(step, dayData);
+                    if (ans) pieces.push(String(ans));
+                }
+                pieces.forEach((item) => {
+                    const key = item.replace(/\s/g, '').toLowerCase();
+                    const problemKey = problem.replace(/\s/g, '').toLowerCase();
+                    if (!key || seen[key] || key === problemKey || key === problemKey + '=?') return;
+                    seen[key] = true;
+                    chain.push(item);
+                });
+            });
+            if (!problem && !chain.length) return '';
+            if (!chain.length) return 'For ' + problem + '.';
+            return 'For ' + (problem || 'this problem') + ': ' + chain.join(' → ') + '.';
+        }
+
         function lessonStepDisplayVal(step, dayData, index) {
             const steps = (dayData && dayData.visualSteps) || [];
             if (index === steps.length - 1) return extractLessonAnswer(step, dayData);
@@ -8627,8 +8654,35 @@
             changeTopicPage(delta) {
                 const next = this.topicPage + delta;
                 if (next < 0 || next > 9) return;
-                this.topicPage = next;
-                this.renderRoadmap();
+                const container = document.getElementById('roadmapContainer');
+                const apply = () => {
+                    this.topicPage = next;
+                    this.renderRoadmap();
+                };
+                if (!this.isPhoneBrowser() || !container) {
+                    apply();
+                    return;
+                }
+                const goingNext = delta > 0;
+                container.classList.remove('topic-page-in-left', 'topic-page-in-right', 'topic-page-out-left', 'topic-page-out-right');
+                void container.offsetWidth;
+                container.classList.add(goingNext ? 'topic-page-out-left' : 'topic-page-out-right');
+                let finished = false;
+                const finish = () => {
+                    if (finished) return;
+                    finished = true;
+                    container.removeEventListener('animationend', finish);
+                    if (this._topicPageAnimTimer) {
+                        clearTimeout(this._topicPageAnimTimer);
+                        this._topicPageAnimTimer = null;
+                    }
+                    apply();
+                    container.classList.remove('topic-page-out-left', 'topic-page-out-right');
+                    void container.offsetWidth;
+                    container.classList.add(goingNext ? 'topic-page-in-right' : 'topic-page-in-left');
+                };
+                container.addEventListener('animationend', finish);
+                this._topicPageAnimTimer = setTimeout(finish, 240);
             },
 
             renderRoadmap() {
@@ -8809,7 +8863,7 @@
                         <span class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-300 mb-0.5">Problem to Solve</span>
                         <div class="font-heading text-2xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">${featuredProblem}</div>
                     </div>
-                    <p class="lesson-concept-lead">${escapeLessonText(dayData.concept)}</p>
+                    <p class="lesson-concept-lead">${escapeLessonText(lessonConceptLead(dayData, featuredProblem))}</p>
                     <div class="grid md:grid-cols-3 gap-2 sm:gap-4 items-stretch">
                         ${dayData.visualSteps.map((step, i) => `
                             <div class="lesson-step-card bg-slate-800/90 border border-slate-700 rounded-xl sm:rounded-2xl p-3 sm:p-4 relative flex flex-col" data-lesson-step="${i + 1}">
@@ -10313,6 +10367,14 @@
             grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
             overflow: hidden !important;
         }
+        @keyframes topicPageOutLeft { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-22%); } }
+        @keyframes topicPageOutRight { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(22%); } }
+        @keyframes topicPageInRight { from { opacity: 0; transform: translateX(22%); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes topicPageInLeft { from { opacity: 0; transform: translateX(-22%); } to { opacity: 1; transform: translateX(0); } }
+        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer.topic-page-out-left { animation: topicPageOutLeft 0.2s ease-in forwards; }
+        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer.topic-page-out-right { animation: topicPageOutRight 0.2s ease-in forwards; }
+        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer.topic-page-in-right { animation: topicPageInRight 0.26s ease-out; }
+        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer.topic-page-in-left { animation: topicPageInLeft 0.26s ease-out; }
         html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer > .roadmap-day-card {
             height: 100% !important;
             min-height: 0 !important;
