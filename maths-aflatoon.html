@@ -3568,7 +3568,7 @@
                 hookTitle: "Snap the Place Value Blocks Together!",
                 concept: "300 + 40 + 7 snaps straight together as 347! Watch out when a place is missing, like 400 + 8—the tens place gets a 0 placeholder → 408!",
                 goldenRule: "Read Hundreds, then Tens, then Ones—put a 0 in any empty slot!",
-                visualSteps: [{label:"Problem",val:"500 + 60 + 3",desc:"5 hundreds, 6 tens, 3 ones"},{label:"Snap",val:"563",desc:"563"},{label:"Zero Watch: 500 + 9",val:"509",desc:"0 tens → 509!"}],
+                visualSteps: [{label:"Problem",val:"500 + 60 + 3",desc:"Read hundreds, tens, then ones"},{label:"Snap places",val:"5 hundreds, 6 tens, 3 ones",desc:"Empty places would get a 0"},{label:"Answer",val:"563",desc:"500 + 60 + 3 is 563, so 563!"}],
                 examples: [{q:"200 + 30 + 8",steps:["Snap together: 238"],ans:"238"},{q:"600 + 5",steps:["Zero tens!","Answer: 605"],ans:"605"},{q:"456 − 50",steps:["Remove the 5 tens","Answer: 406"],ans:"406"}],
                 warmup: {q:"300 + 70 + 4 = ?",ans:374,hint:"3 hundreds, 7 tens, 4 ones!"},
                 gen: (idx, m) => {
@@ -3599,7 +3599,7 @@
                 hookTitle: "The Elevator Tens Jump!",
                 concept: "When you add or subtract 10, 20, or 30 to any number (like 37 + 20), the ones digit (7) never changes! Only the tens digit rides the elevator up or down.",
                 goldenRule: "Adding or subtracting multiples of 10? Keep the ones digit locked and move only the tens!",
-                visualSteps: [{label:"Problem",val:"46 + 30",desc:"Ones digit 6 stays locked"},{label:"Tens Elevator",val:"4 tens + 3 tens = 7 tens",desc:"70"},{label:"Snap Ones",val:"76",desc:"Instant 76!"}],
+                visualSteps: [{label:"Problem",val:"46 + 30",desc:"Ones digit 6 stays locked"},{label:"Tens Elevator",val:"4 tens + 3 tens = 7 tens",desc:"Tens become 70"},{label:"Snap Ones",val:"70 + 6 = 76",desc:"Keep the 6, so 76!"}],
                 examples: [{q:"34 + 20",steps:["3 tens + 2 tens = 5 tens","Keep the 4 → 54"],ans:"54"},{q:"68 − 30",steps:["6 tens − 3 tens = 3 tens","Keep the 8 → 38"],ans:"38"},{q:"45 + 40",steps:["4 tens + 4 tens = 8 tens","Answer: 85"],ans:"85"}],
                 warmup: {q:"53 + 30 = ?",ans:83,hint:"5 tens + 3 tens = 8 tens, keep the 3!"},
                 gen: (idx, m) => {
@@ -3740,7 +3740,7 @@
                 hookTitle: "The Rainbow Pairs to 10 & 20!",
                 concept: "Before you can add big numbers fast, your brain needs to spot pairs that make 10 (like 7+3 or 8+2) in a single heartbeat! For 20, just pair the ones to make 10 and add the extra ten!",
                 goldenRule: "Memorise the 5 Rainbow Pairs: 1+9, 2+8, 3+7, 4+6, 5+5!",
-                visualSteps: [{label:"See 20 − 7",val:"10 − 7 = 3",desc:"Use your 10 bond"},{label:"Add the Ten",val:"10 + 3 = 13",desc:"7 + 13 = 20"},{label:"Result",val:"13",desc:"Zero finger counting!"}],
+                visualSteps: [{label:"Problem",val:"20 − 7",desc:"Use the pair that makes 10"},{label:"10-bond",val:"10 − 7 = 3",desc:"7 and 3 make 10"},{label:"Add the ten",val:"10 + 3 = 13",desc:"10 + 3 is 13, so 13!"}],
                 examples: [{q:"10 − 4",steps:["4 and 6 make 10","Answer: 6"],ans:"6"},{q:"20 − 8",steps:["10 − 8 = 2","Add 10 → 12"],ans:"12"},{q:"14 + ___ = 20",steps:["4 needs 6 to make 10","Answer: 6"],ans:"6"}],
                 warmup: {q:"20 − 6 = ?",ans:14,hint:"10 − 6 is 4, plus 10 is 14!"},
                 gen: (idx, m) => {
@@ -3755,7 +3755,7 @@
                 hookTitle: "Doubles, High-Fives & Zero-Sliders!",
                 concept: "Multiplying by 2 is just doubling! Multiplying by 10 just puts a 0 on the end! And multiplying by 5 always ends in 5 or 0 (half of ×10)!",
                 goldenRule: "×2 = Double it  |  ×10 = Put a 0 on the end  |  ×5 = Count in 5s or Half of ×10!",
-                visualSteps: [{label:"8 × 2",val:"Double 8 = 16",desc:"16"},{label:"7 × 10",val:"7 with a 0 = 70",desc:"70"},{label:"6 × 5",val:"Half of 60 = 30",desc:"30!"}],
+                visualSteps: [{label:"Problem",val:"6 × 5",desc:"5 is half of 10"},{label:"× 10 first",val:"6 × 10 = 60",desc:"Put a 0 on 6"},{label:"Halve",val:"60 ÷ 2 = 30",desc:"Half of 60 is 30, so 30!"}],
                 examples: [{q:"9 × 2",steps:["Double 9 is 18"],ans:"18"},{q:"8 × 5",steps:["Half of 80 is 40"],ans:"40"},{q:"12 × 10",steps:["12 with a 0 → 120"],ans:"120"}],
                 warmup: {q:"7 × 5 = ?",ans:35,hint:"7 fives are 35!"},
                 gen: (idx, m) => {
@@ -3770,7 +3770,7 @@
                 hookTitle: "Chop Tens in Half, Chop Ones in Half!",
                 concept: "Halving is the exact opposite of doubling! To find half of 48, take half of 40 (20) and half of 8 (4) → 24! For odd tens like 30, remember half of 30 is 15!",
                 goldenRule: "Half of Tens + Half of Ones! (Remember: Half of 10=5, 30=15, 50=25, 70=35, 90=45)",
-                visualSteps: [{label:"Problem",val:"Half of 64",desc:"60 + 4"},{label:"Half 60",val:"30",desc:"30"},{label:"Half 4",val:"2",desc:"30 + 2 = 32!"}],
+                visualSteps: [{label:"Problem",val:"Half of 64",desc:"Split 64 into 60 and 4"},{label:"Half 60",val:"60 ÷ 2 = 30",desc:"Half of 60 is 30"},{label:"Half 4",val:"30 + 2 = 32",desc:"Half of 4 is 2, so 32!"}],
                 examples: [{q:"18 ÷ 2",steps:["Half of 18 is 9"],ans:"9"},{q:"46 ÷ 2",steps:["Half 40=20, Half 6=3","Answer: 23"],ans:"23"},{q:"34 ÷ 2",steps:["Half 30=15, Half 4=2","15 + 2 = 17"],ans:"17"}],
                 warmup: {q:"86 ÷ 2 = ?",ans:43,hint:"Half of 80 is 40, Half of 6 is 3 → 43!"},
                 gen: (idx, m) => {
@@ -3798,7 +3798,7 @@
                 hookTitle: "3× is Double Plus One More! 6× is Double 3×!",
                 concept: "To find 7 × 3, just double 7 (14) and add one more 7 (14 + 7 = 21)! And once you know 3×, doubling it gives you 6×!",
                 goldenRule: "n × 3 = (n × 2) + n  |  n × 6 = Double (n × 3)!",
-                visualSteps: [{label:"Problem",val:"8 × 3",desc:"Double 8 plus 8"},{label:"Double 8",val:"16",desc:"2 groups of 8"},{label:"Add 8",val:"16 + 8 = 24",desc:"24!"}],
+                visualSteps: [{label:"Problem",val:"8 × 3",desc:"Double 8, then add one more 8"},{label:"Double 8",val:"8 + 8 = 16",desc:"Two groups of 8"},{label:"Add 8",val:"16 + 8 = 24",desc:"16 + 8 is 24, so 24!"}],
                 examples: [{q:"4 × 3",steps:["Double 4 = 8","8 + 4 = 12"],ans:"12"},{q:"6 × 6",steps:["6 × 3 = 18","Double 18 = 36"],ans:"36"},{q:"9 × 3",steps:["Double 9 = 18","18 + 9 = 27"],ans:"27"}],
                 warmup: {q:"7 × 3 = ?",ans:21,hint:"Double 7 is 14, plus 7 is 21!"},
                 gen: (idx, m) => {
@@ -3871,7 +3871,7 @@
                 hookTitle: "Make ₹100 with Your Friendly Number Bonds!",
                 concept: "Shopping uses the exact same 100-bonds you already know! If a toy car costs ₹65 and you pay ₹100, 65 + 35 = 100, so your shopkeeper change is ₹35!",
                 goldenRule: "Change from ₹100 is just 100 minus the price!",
-                visualSteps: [{label:"Cost: ₹70",val:"Pay with ₹100",desc:"100 − 70"},{label:"Bond to 100",val:"₹30",desc:"70 + 30 = 100"},{label:"Change",val:"30",desc:"₹30!"}],
+                visualSteps: [{label:"Problem",val:"Change from ₹100 for ₹70",desc:"How much to 100?"},{label:"Bond to 100",val:"70 + 30 = 100",desc:"70 needs 30 more"},{label:"Change",val:"30",desc:"100 − 70 is 30, so ₹30!"}],
                 examples: [{q:"Change from ₹100 for ₹40",steps:["100 − 40 = ₹60"],ans:"60"},{q:"₹50 + ₹20 + ₹10",steps:["50 + 20 = 70","70 + 10 = ₹80"],ans:"80"},{q:"Change from ₹100 for ₹75",steps:["100 − 75 = ₹25"],ans:"25"}],
                 warmup: {q:"Change from ₹100 for ₹60 = ?",ans:40,hint:"100 − 60 = 40!"},
                 gen: (idx, m) => {
@@ -3905,7 +3905,7 @@
                 hookTitle: "Centi Means 100, Kilo Means 1,000!",
                 concept: "There are 100 centimetres in 1 metre, so 3 metres = 300 cm! And there are 1,000 grams in 1 kilogram, so 4 kg = 4,000 g!",
                 goldenRule: "Metres to cm → ×100  |  Kilograms to grams → ×1000!",
-                visualSteps: [{label:"3 m to cm",val:"3 × 100 = 300 cm",desc:"300"},{label:"2 kg to g",val:"2 × 1000 = 2000 g",desc:"2000"},{label:"500 cm to m",val:"500 ÷ 100 = 5 m",desc:"5!"}],
+                visualSteps: [{label:"Problem",val:"3 m to cm",desc:"1 metre = 100 cm"},{label:"× 100",val:"3 × 100 = 300",desc:"Slide two zeros"},{label:"Answer",val:"300 cm",desc:"3 × 100 is 300, so 300 cm!"}],
                 examples: [{q:"4 m = ___ cm",steps:["4 × 100 = 400"],ans:"400"},{q:"700 cm = ___ m",steps:["700 ÷ 100 = 7"],ans:"7"},{q:"3 kg = ___ g",steps:["3 × 1000 = 3000"],ans:"3000"}],
                 warmup: {q:"5 m = ___ cm",ans:500,hint:"1 metre is 100 cm, so 5 × 100!"},
                 gen: (idx, m) => {
@@ -3921,7 +3921,7 @@
                 hookTitle: "Square = Side × 4! Rectangle = Double (L + W)!",
                 concept: "Perimeter means the total distance around the outside! For a square, multiply the side by 4 (double it twice). For a rectangle, add Length + Width and double the result!",
                 goldenRule: "Square Perimeter = Side × 4  |  Rectangle Perimeter = 2 × (Length + Width)!",
-                visualSteps: [{label:"Square side 6cm",val:"6 × 4 = 24cm",desc:"Double 6 → 12 → 24"},{label:"Rect 5cm by 3cm",val:"5 + 3 = 8",desc:"Halfway around"},{label:"Double It",val:"8 × 2 = 16cm",desc:"16!"}],
+                visualSteps: [{label:"Problem",val:"Perimeter of square side 6 cm",desc:"A square has 4 equal sides"},{label:"× 4",val:"6 × 4 = 24",desc:"Double 6 twice: 12 then 24"},{label:"Answer",val:"24 cm",desc:"6 × 4 is 24, so 24 cm!"}],
                 examples: [{q:"Perimeter of square side 5cm",steps:["5 × 4 = 20"],ans:"20"},{q:"Perimeter of 6cm × 4cm rectangle",steps:["6 + 4 = 10","Double 10 = 20"],ans:"20"},{q:"Perimeter of 10cm × 5cm rectangle",steps:["10 + 5 = 15","Double 15 = 30"],ans:"30"}],
                 warmup: {q:"Perimeter of square with side 7cm = ?",ans:28,hint:"7 × 4 = 28!"},
                 gen: (idx, m) => {
@@ -3972,7 +3972,7 @@
                 hookTitle: "Championship Day: Trust Your Fast Brain!",
                 concept: "Today is your Monthly Boss Sprint! You'll face a mix of number bonds, doubles, +9/-9 jumps, times tables, halving, money, and time.",
                 goldenRule: "Stay calm, spot the pattern, and aim for 31+ out of 35 to claim the Gold Medal!",
-                visualSteps: [{label:"Bonds & Doubles",val:"Cards 1–12",desc:"Fast warm-up"},{label:"Tables & Halving",val:"Cards 13–24",desc:"Core speed"},{label:"Applied Boss",val:"Cards 25–35",desc:"Gold Medal finish!"}],
+                visualSteps: [{label:"Problem",val:"100 − 45",desc:"Use the 9-and-10 bond"},{label:"From 9",val:"9 − 4 = 5",desc:"Tens digit"},{label:"From 10",val:"10 − 5 = 5",desc:"100 − 45 is 55, so 55!"}],
                 examples: [{q:"100 − 45",steps:["55"],ans:"55"},{q:"8 × 4",steps:["Double 8 twice → 32"],ans:"32"},{q:"36 + 9",steps:["36 + 10 − 1 = 45"],ans:"45"}],
                 warmup: {q:"25 + 26 = ?",ans:51,hint:"Double 25 is 50, plus 1 is 51!"},
                 gen: (idx, m) => {
@@ -4003,7 +4003,7 @@
                 hookTitle: "Adding near Doubles!",
                 concept: "Whenever two numbers are close together—like 45 + 47 or 59 + 61—double one of them and adjust by the tiny difference!",
                 goldenRule: "Neighbours (35 + 36) = Double + 1. One-Apart Twins (39 + 41) = Double the Middle (40 × 2)!",
-                visualSteps: [{label:"Problem",val:"45 + 47",desc:"Near 45"},{label:"Double 45",val:"90",desc:"90"},{label:"Add Extra 2",val:"92",desc:"92!"}],
+                visualSteps: [{label:"Problem",val:"45 + 47",desc:"47 is 2 more than 45"},{label:"Double 45",val:"45 + 45 = 90",desc:"Instant double"},{label:"Add extra 2",val:"90 + 2 = 92",desc:"47 is 2 extra, so 92!"}],
                 examples: [{q:"35 + 36",steps:["70 + 1 = 71"],ans:"71"},{q:"59 + 61",steps:["Double middle 60 = 120"],ans:"120"},{q:"125 + 126",steps:["250 + 1 = 251"],ans:"251"}],
                 warmup: {q:"45 + 46 = ?",ans:91,hint:"Double 45 is 90, plus 1 is 91!"},
                 gen: (idx, m) => {
@@ -4102,7 +4102,7 @@
                 hookTitle: "Slide the Digits & Count the Zeros!",
                 concept: "For 60 × 80, multiply front digits (6 × 8 = 48) and attach two zeros (4,800). For decimals × 10 or 100, slide the digits left!",
                 goldenRule: "Front digits first, then count & attach the zeros!",
-                visualSteps: [{label:"60 × 70",val:"6 × 7 = 42",desc:"Core fact"},{label:"Count Zeros",val:"2 zeros",desc:"00"},{label:"Result",val:"4,200",desc:"4200!"}],
+                visualSteps: [{label:"Problem",val:"60 × 70",desc:"Multiply front digits, then zeros"},{label:"Front digits",val:"6 × 7 = 42",desc:"Ignore the zeros first"},{label:"Attach zeros",val:"42 and 00",desc:"Two zeros, so 4200!"}],
                 examples: [{q:"80 × 40",steps:["3200"],ans:"3200"},{q:"3.6 × 100",steps:["360"],ans:"360"},{q:"54,000 ÷ 100",steps:["540"],ans:"540"}],
                 warmup: {q:"70 × 60 = ?",ans:4200,hint:"7 × 6 = 42, attach 00!"},
                 gen: (idx, m) => {
@@ -4122,7 +4122,7 @@
                 hookTitle: "Half One Side, Double the Other!",
                 concept: "When you HALVE one number and DOUBLE the other, the product stays identical! Turn 16 × 15 into 8 × 30 = 240!",
                 goldenRule: "HALVE the even number and DOUBLE the 5-ending number!",
-                visualSteps: [{label:"18 × 15",val:"Halve 18, Double 15",desc:"Reshape"},{label:"New Pair",val:"9 × 30",desc:"Super easy"},{label:"Answer",val:"270",desc:"270!"}],
+                visualSteps: [{label:"Problem",val:"18 × 15",desc:"Halve the even number, double the 15"},{label:"Reshape",val:"9 × 30",desc:"Half of 18 is 9, double 15 is 30"},{label:"Multiply",val:"9 × 30 = 270",desc:"9 × 30 is 270, so 270!"}],
                 examples: [{q:"14 × 50",steps:["7 × 100 = 700"],ans:"700"},{q:"16 × 15",steps:["8 × 30 = 240"],ans:"240"},{q:"35 × 4",steps:["70 × 2 = 140"],ans:"140"}],
                 warmup: {q:"12 × 15 = ?",ans:180,hint:"6 × 30 = 180!"},
                 gen: (idx, m) => {
@@ -4137,7 +4137,7 @@
                 hookTitle: "5 is Half of 10, 25 is a Quarter of 100!",
                 concept: "×5 → Halve & ×10. ×50 → Halve & ×100. ×25 → Quarter (halve twice) & ×100!",
                 goldenRule: "×5 → Halve & ×10  |  ×50 → Halve & ×100  |  ×25 → Quarter & ×100!",
-                visualSteps: [{label:"28 × 25",val:"28 ÷ 4 = 7",desc:"Quarter of 28"},{label:"× 100",val:"7 × 100",desc:"Attach 00"},{label:"Answer",val:"700",desc:"700!"}],
+                visualSteps: [{label:"Problem",val:"28 × 25",desc:"25 is a quarter of 100"},{label:"Quarter",val:"28 ÷ 4 = 7",desc:"Halve 28 twice"},{label:"× 100",val:"7 × 100 = 700",desc:"7 × 100 is 700, so 700!"}],
                 examples: [{q:"46 × 5",steps:["23 × 10 = 230"],ans:"230"},{q:"32 × 25",steps:["8 × 100 = 800"],ans:"800"},{q:"18 × 50",steps:["9 × 100 = 900"],ans:"900"}],
                 warmup: {q:"24 × 25 = ?",ans:600,hint:"Quarter of 24 is 6, times 100 = 600!"},
                 gen: (idx, m) => {
@@ -4153,7 +4153,7 @@
                 hookTitle: "Sandwich the Sum for 11×!",
                 concept: "To multiply a 2-digit number by 11 (like 35 × 11), put the sum of its digits (3+5=8) in the middle → 385! For ×9, do ×10 minus the number.",
                 goldenRule: "×11: Sandwich the sum in the middle!  |  ×9: (×10) − number!",
-                visualSteps: [{label:"43 × 11",val:"4 [4+3] 3",desc:"473"},{label:"15 × 9",val:"150 − 15",desc:"135"},{label:"14 × 12",val:"140 + 28",desc:"168!"}],
+                visualSteps: [{label:"Problem",val:"43 × 11",desc:"Sandwich the digit sum in the middle"},{label:"Add digits",val:"4 + 3 = 7",desc:"The middle digit is 7"},{label:"Sandwich",val:"4 7 3",desc:"4, then 7, then 3, so 473!"}],
                 examples: [{q:"52 × 11",steps:["5 [5+2] 2 = 572"],ans:"572"},{q:"18 × 9",steps:["180 − 18 = 162"],ans:"162"},{q:"13 × 12",steps:["130 + 26 = 156"],ans:"156"}],
                 warmup: {q:"36 × 11 = ?",ans:396,hint:"Sandwich 3+6=9 between 3 and 6!"},
                 gen: (idx, m) => {
@@ -4169,7 +4169,7 @@
                 hookTitle: "Break the Number Into Tens + Ones!",
                 concept: "For 47 × 6, split 47 into 40 and 7: (40 × 6 = 240) + (7 × 6 = 42) = 282!",
                 goldenRule: "(Tens × Multiplier) + (Ones × Multiplier)!",
-                visualSteps: [{label:"36 × 4",val:"30 × 4 = 120",desc:"Tens"},{label:"Ones",val:"6 × 4 = 24",desc:"Ones"},{label:"Total",val:"120 + 24 = 144",desc:"144!"}],
+                visualSteps: [{label:"Problem",val:"36 × 4",desc:"Split 36 into 30 and 6"},{label:"Tens",val:"30 × 4 = 120",desc:"Tens first"},{label:"Add ones",val:"120 + 24 = 144",desc:"6 × 4 is 24, so 144!"}],
                 examples: [{q:"43 × 5",steps:["200 + 15 = 215"],ans:"215"},{q:"54 × 3",steps:["150 + 12 = 162"],ans:"162"},{q:"68 × 4",steps:["240 + 32 = 272"],ans:"272"}],
                 warmup: {q:"34 × 6 = ?",ans:204,hint:"180 + 24 = 204!"},
                 gen: (idx, m) => {
@@ -4184,7 +4184,7 @@
                 hookTitle: "÷4 = Halve Twice! Or Split Into 10× Chunks!",
                 concept: "To divide by 4, halve twice! For 96 ÷ 6, split 96 into 60 + 36 → (60÷6=10) + (36÷6=6) = 16!",
                 goldenRule: "÷4 = Halve twice! For other divisors, split out a 10× chunk first!",
-                visualSteps: [{label:"84 ÷ 6",val:"60 + 24",desc:"Split"},{label:"Chunk 1",val:"60 ÷ 6 = 10",desc:"10"},{label:"Chunk 2",val:"24 ÷ 6 = 4",desc:"14!"}],
+                visualSteps: [{label:"Problem",val:"84 ÷ 6",desc:"Split 84 into 60 + 24"},{label:"First chunk",val:"60 ÷ 6 = 10",desc:"Ten sixes in 60"},{label:"Add second",val:"10 + 4 = 14",desc:"24 ÷ 6 is 4, so 14!"}],
                 examples: [{q:"92 ÷ 4",steps:["Half 46, Half 23"],ans:"23"},{q:"78 ÷ 6",steps:["60÷6 + 18÷6 = 13"],ans:"13"},{q:"112 ÷ 8",steps:["80÷8 + 32÷8 = 14"],ans:"14"}],
                 warmup: {q:"75 ÷ 5 = ?",ans:15,hint:"50÷5=10, plus 25÷5=5 → 15!"},
                 gen: (idx, m) => {
@@ -4218,7 +4218,7 @@
                 hookTitle: "Bottom Number = The Splitter!",
                 concept: "1/6 of 42 simply means 42 ÷ 6 = 7!",
                 goldenRule: "To find 1/n of a number, divide by the bottom denominator (n)!",
-                visualSteps: [{label:"1/8 of 56",val:"56 ÷ 8",desc:"Divide by 8"},{label:"Recall",val:"7 × 8 = 56",desc:"7"},{label:"Answer",val:"7",desc:"7!"}],
+                visualSteps: [{label:"Problem",val:"1/8 of 56",desc:"Divide by the bottom number"},{label:"Think ×",val:"8 × 7 = 56",desc:"8 times 7 is 56"},{label:"Answer",val:"7",desc:"56 ÷ 8 is 7, so 7!"}],
                 examples: [{q:"1/4 of 60",steps:["15"],ans:"15"},{q:"1/7 of 63",steps:["9"],ans:"9"},{q:"1/9 of 720",steps:["80"],ans:"80"}],
                 warmup: {q:"1/6 of 54 = ?",ans:9,hint:"54 ÷ 6 = 9!"},
                 gen: (idx, m) => {
@@ -4253,7 +4253,7 @@
                 hookTitle: "The 'Divide by Bottom, Times by Top' Two-Step!",
                 concept: "For 3/5 of 40: Step 1: 40 ÷ 5 = 8. Step 2: 8 × 3 = 24!",
                 goldenRule: "Step 1: Divide by BOTTOM. Step 2: Multiply by TOP!",
-                visualSteps: [{label:"3/4 of 36",val:"36 ÷ 4 = 9",desc:"1/4 is 9"},{label:"× Top",val:"9 × 3 = 27",desc:"3 quarters"},{label:"Answer",val:"27",desc:"27!"}],
+                visualSteps: [{label:"Problem",val:"3/4 of 36",desc:"Divide by 4, then multiply by 3"},{label:"One quarter",val:"36 ÷ 4 = 9",desc:"1/4 of 36 is 9"},{label:"× 3",val:"9 × 3 = 27",desc:"3 quarters, so 27!"}],
                 examples: [{q:"2/5 of 35",steps:["35÷5=7, 7×2=14"],ans:"14"},{q:"5/6 of 42",steps:["42÷6=7, 7×5=35"],ans:"35"},{q:"3/8 of 64",steps:["64÷8=8, 8×3=24"],ans:"24"}],
                 warmup: {q:"3/5 of 45 = ?",ans:27,hint:"45 ÷ 5 = 9, then 9 × 3 = 27!"},
                 gen: (idx, m) => {
@@ -4268,7 +4268,7 @@
                 hookTitle: "Think in Tenths (to 10) or Hundredths (to 100)!",
                 concept: "For 1 − 0.37, think 100 − 37 = 63 → 0.63! For 10 − 3.4, think 9−3=6 and 10−4=6 → 6.6!",
                 goldenRule: "Use the 9-and-10 complement rule, then place the decimal point!",
-                visualSteps: [{label:"1 − 0.42",val:"100 − 42",desc:"Hundredths"},{label:"9 & 10 Rule",val:"58",desc:"58"},{label:"Decimal",val:"0.58",desc:"0.58!"}],
+                visualSteps: [{label:"Problem",val:"1 − 0.42",desc:"Think 100 − 42 hundredths"},{label:"Partner of 42",val:"100 − 42 = 58",desc:"9-and-10 rule: 58"},{label:"Decimal",val:"0.58",desc:"58 hundredths is 0.58, so 0.58!"}],
                 examples: [{q:"1 − 0.6",steps:["0.4"],ans:"0.4"},{q:"1 − 0.28",steps:["0.72"],ans:"0.72"},{q:"10 − 4.3",steps:["5.7"],ans:"5.7"}],
                 warmup: {q:"1 − 0.36 = ?",ans:0.64,hint:"100 − 36 = 64 → 0.64!"},
                 gen: (idx, m) => {
@@ -4283,7 +4283,7 @@
                 hookTitle: "Treat Decimals Like Coins!",
                 concept: "For 3.7 + 2.5, add wholes (3+2=5) and tenths (0.7+0.5=1.2) → 6.2!",
                 goldenRule: "Add Whole Numbers first, then add Tenths!",
-                visualSteps: [{label:"3.7 + 2.5",val:"3 + 2 = 5",desc:"Wholes"},{label:"Tenths",val:"0.7 + 0.5 = 1.2",desc:"Tenths"},{label:"Combine",val:"6.2",desc:"6.2!"}],
+                visualSteps: [{label:"Problem",val:"3.7 + 2.5",desc:"Add wholes, then tenths"},{label:"Wholes",val:"3 + 2 = 5",desc:"Whole numbers first"},{label:"Add tenths",val:"5 + 1.2 = 6.2",desc:"0.7 + 0.5 is 1.2, so 6.2!"}],
                 examples: [{q:"1.4 + 2.5",steps:["3.9"],ans:"3.9"},{q:"4.8 + 1.6",steps:["6.4"],ans:"6.4"},{q:"5.6 − 2.3",steps:["3.3"],ans:"3.3"}],
                 warmup: {q:"2.7 + 1.5 = ?",ans:4.2,hint:"2+1=3, 0.7+0.5=1.2 → 4.2!"},
                 gen: (idx, m) => {
@@ -4298,7 +4298,7 @@
                 hookTitle: "10% Is Your Master Key!",
                 concept: "10% = ÷10. 5% = Half of 10%. 20% = Double 10%. 15% = 10% + 5%!",
                 goldenRule: "Find 10% first (÷10), then halve for 5% or double for 20%!",
-                visualSteps: [{label:"15% of 60",val:"10% = 6",desc:"Golden 10%"},{label:"5% = 3",val:"Half of 6",desc:"3"},{label:"15%",val:"6 + 3 = 9",desc:"9!"}],
+                visualSteps: [{label:"Problem",val:"15% of 60",desc:"15% = 10% + 5%"},{label:"10%",val:"60 ÷ 10 = 6",desc:"10% is 6"},{label:"Add 5%",val:"6 + 3 = 9",desc:"Half of 6 is 3, so 9!"}],
                 examples: [{q:"10% of 240",steps:["24"],ans:"24"},{q:"5% of 80",steps:["4"],ans:"4"},{q:"15% of 40",steps:["4 + 2 = 6"],ans:"6"}],
                 warmup: {q:"15% of 80 = ?",ans:12,hint:"10% is 8, 5% is 4 → 12!"},
                 gen: (idx, m) => {
@@ -4313,7 +4313,7 @@
                 hookTitle: "50% = Half, 25% = Quarter, 75% = 3 Quarters!",
                 concept: "25% is 1/4 (halve twice). 75% is 3/4 (find 25%, then ×3)!",
                 goldenRule: "50% = ÷2  |  25% = ÷4  |  75% = (÷4) × 3!",
-                visualSteps: [{label:"75% of 48",val:"48 ÷ 4 = 12",desc:"25% is 12"},{label:"× 3",val:"12 × 3 = 36",desc:"3 quarters"},{label:"Answer",val:"36",desc:"36!"}],
+                visualSteps: [{label:"Problem",val:"75% of 48",desc:"75% is three quarters"},{label:"25%",val:"48 ÷ 4 = 12",desc:"One quarter is 12"},{label:"× 3",val:"12 × 3 = 36",desc:"3 × 12 is 36, so 36!"}],
                 examples: [{q:"50% of 86",steps:["43"],ans:"43"},{q:"25% of 64",steps:["16"],ans:"16"},{q:"75% of 40",steps:["30"],ans:"30"}],
                 warmup: {q:"75% of 32 = ?",ans:24,hint:"Quarter is 8, times 3 is 24!"},
                 gen: (idx, m) => {
@@ -4348,7 +4348,7 @@
                 hookTitle: "Always Stop at Zero on the Elevator!",
                 concept: "Use Zero as your stepping stone! From −6, adding 14 uses 6 to reach 0, leaving 8 above zero!",
                 goldenRule: "Use Zero as your stepping stone! Gap between −a and +b is a + b!",
-                visualSteps: [{label:"−6 + 14",val:"−6 → 0 (+6)",desc:"Reach zero"},{label:"Above Zero",val:"14 − 6 = 8",desc:"8"},{label:"Answer",val:"8",desc:"8!"}],
+                visualSteps: [{label:"Problem",val:"−6 + 14",desc:"Stop at zero first"},{label:"Reach zero",val:"−6 + 6 = 0",desc:"Uses 6 of the 14"},{label:"Above zero",val:"14 − 6 = 8",desc:"8 left above zero, so 8!"}],
                 examples: [{q:"−5 + 12",steps:["7"],ans:"7"},{q:"4 − 9",steps:["-5"],ans:"-5"},{q:"Gap from −4 to 7",steps:["11"],ans:"11"}],
                 warmup: {q:"−7 + 15 = ?",ans:8,hint:"15 − 7 = 8!"},
                 gen: (idx, m) => {
@@ -4363,7 +4363,7 @@
                 hookTitle: "'Kilo' & 'Milli' Mean 1,000! 'Centi' Means 100!",
                 concept: "1 km = 1,000 m. 1 kg = 1,000 g. 1 L = 1,000 mL. 1 m = 100 cm.",
                 goldenRule: "km↔m, kg↔g, L↔mL = ×1,000 or ÷1,000!",
-                visualSteps: [{label:"2.45 kg to g",val:"2.45 × 1000",desc:"Slide 3 places"},{label:"Result",val:"2450 g",desc:"2450"},{label:"Answer",val:"2450",desc:"2,450!"}],
+                visualSteps: [{label:"Problem",val:"2.45 kg to g",desc:"1 kg = 1000 g"},{label:"× 1000",val:"2.45 × 1000",desc:"Slide the point 3 places right"},{label:"Answer",val:"2450 g",desc:"2.45 × 1000 is 2450, so 2450!"}],
                 examples: [{q:"3.6 km in m",steps:["3600"],ans:"3600"},{q:"450 cm in m",steps:["4.5"],ans:"4.5"},{q:"1.25 L in mL",steps:["1250"],ans:"1250"}],
                 warmup: {q:"2.7 km = ___ m",ans:2700,hint:"2.7 × 1000 = 2700!"},
                 gen: (idx, m) => {
@@ -4377,7 +4377,7 @@
                 hookTitle: "The 60-Minute Clock Bridge!",
                 concept: "To find minutes from 2:40 to 3:15, bridge to 3:00 (20 mins) + 15 mins = 35 mins!",
                 goldenRule: "Time Complements use 60 (not 100)!",
-                visualSteps: [{label:"09:45 to 10:20",val:"15m to 10:00",desc:"60−45"},{label:"+ 20m",val:"15 + 20 = 35",desc:"35"},{label:"Answer",val:"35",desc:"35m!"}],
+                visualSteps: [{label:"Problem",val:"Mins from 09:45 to 10:20",desc:"Bridge through 10:00"},{label:"To the hour",val:"60 − 45 = 15",desc:"15 minutes to 10:00"},{label:"Add 20",val:"15 + 20 = 35",desc:"15 + 20 is 35, so 35 minutes!"}],
                 examples: [{q:"Mins 4:35 to 5:00",steps:["60 − 35 = 25"],ans:"25"},{q:"Mins 7:40 to 8:15",steps:["20 to 8:00 + 15 = 35"],ans:"35"},{q:"Mins 2:50 to 3:20",steps:["10 to 3:00 + 20 = 30"],ans:"30"}],
                 warmup: {q:"Minutes from 3:40 to 4:15 = ?",ans:35,hint:"20 + 15 = 35!"},
                 gen: (idx, m) => {
@@ -4526,9 +4526,9 @@
                 concept: "This final sprint mixes complements, ×25, fractions, percentages, squares, multiply-before-add, and perimeter.",
                 goldenRule: "Read the question, spot the shortcut, answer fast!",
                 visualSteps: [
-                    {label:"Cards 1–12",val:"+ − × ÷ hacks",desc:"Warm-up speed"},
-                    {label:"Cards 13–24",val:"Fractions & %",desc:"Keep accuracy"},
-                    {label:"Cards 25–35",val:"Mixed finish",desc:"Go for Gold!"}
+                    {label:"Problem",val:"36 × 25",desc:"25 is a quarter of 100"},
+                    {label:"Quarter",val:"36 ÷ 4 = 9",desc:"Halve twice"},
+                    {label:"× 100",val:"9 × 100 = 900",desc:"9 × 100 is 900, so 900!"}
                 ],
                 examples: [
                     {q:"1000 − 648",steps:["All-from-9 last-from-10 → 352"],ans:"352"},
@@ -4550,7 +4550,7 @@
                 hookTitle: "Same Signs Give Positive (+), Different Signs Give Negative (−)!",
                 concept: "When multiplying or dividing: (−) × (−) = (+), and (−) × (+) = (−). Also subtracting a negative is adding: 12 − (−5) = 17!",
                 goldenRule: "Minus a Negative = PLUS! (−a) × (−b) = +ab!",
-                visualSteps: [{label:"(−6) × (−7)",val:"+42",desc:"Two negatives make +"},{label:"15 − (−8)",val:"15 + 8 = 23",desc:"Minus negative = +"},{label:"(−36) ÷ 4",val:"−9",desc:"−9!"}],
+                visualSteps: [{label:"Problem",val:"(−6) × (−7)",desc:"Same signs make a positive"},{label:"Multiply",val:"6 × 7 = 42",desc:"Ignore signs first"},{label:"Sign",val:"+42",desc:"Negative times negative is positive, so 42!"}],
                 examples: [{q:"(−8) × (−5)",steps:["40"],ans:"40"},{q:"10 − (−7)",steps:["10 + 7 = 17"],ans:"17"},{q:"(−9) × 6",steps:["-54"],ans:"-54"}],
                 warmup: {q:"(−7) × (−8) = ?",ans:56,hint:"Negative times negative is positive 56!"},
                 gen: (idx, m) => {
@@ -4567,7 +4567,7 @@
                 hookTitle: "Cross-Subtract & Multiply the Deficits!",
                 concept: "To multiply 96 × 97: see how far each is below 100 (−4 and −3). Cross-subtract (96 − 3 = 93) for the first part, and multiply the deficits (4 × 3 = 12) for the last two digits → 9,312!",
                 goldenRule: "(100 − a) × (100 − b): First two digits = (Number − other deficit), Last two digits = a × b!",
-                visualSteps: [{label:"Problem: 96 × 97",val:"Deficits: −4 and −3",desc:"Distance from 100"},{label:"Cross-Subtract",val:"96 − 3 = 93",desc:"First part: 93__"},{label:"Multiply Deficits",val:"4 × 3 = 12",desc:"9312!"}],
+                visualSteps: [{label:"Problem",val:"96 × 97",desc:"Both sit below 100"},{label:"Cross-subtract",val:"96 − 3 = 93",desc:"96 minus the other gap of 3"},{label:"Gaps ×",val:"4 × 3 = 12",desc:"4 × 3 is 12, so 9312!"}],
                 examples: [{q:"98 × 97",steps:["Deficits: 2 and 3","98 − 3 = 95, 2 × 3 = 06","Answer: 9506"],ans:"9506"},{q:"95 × 96",steps:["Deficits: 5 and 4","95 − 4 = 91, 5 × 4 = 20","Answer: 9120"],ans:"9120"},{q:"92 × 99",steps:["Deficits: 8 and 1","92 − 1 = 91, 8 × 1 = 08 → 9108"],ans:"9108"}],
                 warmup: {q:"97 × 96 = ?",ans:9312,hint:"Deficits 3 & 4: 97−4=93, and 3×4=12 → 9312!"},
                 gen: (idx, m) => {
@@ -4583,7 +4583,7 @@
                 hookTitle: "Cross-Add the Surpluses & Multiply!",
                 concept: "For 104 × 107: surpluses above 100 are +4 and +7. Cross-add (104 + 7 = 111), then attach 4 × 7 = 28 → 11,128!",
                 goldenRule: "(100 + a) × (100 + b): First part = 100 + a + b, Last two digits = a × b!",
-                visualSteps: [{label:"104 × 107",val:"+4 and +7",desc:"Surpluses"},{label:"Cross-Add",val:"104 + 7 = 111",desc:"111__"},{label:"Multiply",val:"4 × 7 = 28",desc:"11128!"}],
+                visualSteps: [{label:"Problem",val:"104 × 107",desc:"Both sit above 100"},{label:"Cross-add",val:"104 + 7 = 111",desc:"104 plus the other extra of 7"},{label:"Extras ×",val:"4 × 7 = 28",desc:"4 × 7 is 28, so 11128!"}],
                 examples: [{q:"103 × 105",steps:["103+5=108, 3×5=15","Answer: 10815"],ans:"10815"},{q:"106 × 104",steps:["106+4=110, 6×4=24","Answer: 11024"],ans:"11024"},{q:"108 × 109",steps:["108+9=117, 8×9=72 → 11772"],ans:"11772"}],
                 warmup: {q:"105 × 106 = ?",ans:11130,hint:"105+6=111, and 5×6=30 → 11130!"},
                 gen: (idx, m) => {
@@ -4599,7 +4599,7 @@
                 hookTitle: "Square the Midpoint Minus the Gap Squared!",
                 concept: "Look at 38 × 42: both are 2 away from 40! Since (40 − 2)(40 + 2) = 40² − 2², just do 1,600 − 4 = 1,596!",
                 goldenRule: "(m − d)(m + d) = m² − d²!",
-                visualSteps: [{label:"49 × 51",val:"Midpoint 50, Gap 1",desc:"50² − 1²"},{label:"Square Mid",val:"2500",desc:"50²"},{label:"Subtract d²",val:"2500 − 1 = 2499",desc:"2499!"}],
+                visualSteps: [{label:"Problem",val:"49 × 51",desc:"Either side of 50, gap 1"},{label:"Square mid",val:"50 × 50 = 2500",desc:"50² is 2500"},{label:"Subtract gap²",val:"2500 − 1 = 2499",desc:"1² is 1, so 2499!"}],
                 examples: [{q:"29 × 31",steps:["30² − 1² = 900 − 1 = 899"],ans:"899"},{q:"38 × 42",steps:["40² − 2² = 1600 − 4 = 1596"],ans:"1596"},{q:"57 × 63",steps:["60² − 3² = 3600 − 9 = 3591"],ans:"3591"}],
                 warmup: {q:"19 × 21 = ?",ans:399,hint:"20² − 1² = 400 − 1 = 399!"},
                 gen: (idx, m) => {
@@ -4644,7 +4644,7 @@
                 hookTitle: "a² − b² = (a + b) × (a − b)!",
                 concept: "What is 51² − 49²? Never calculate 51²! Instead use (51 + 49) × (51 − 49) = 100 × 2 = 200 in 1 second!",
                 goldenRule: "a² − b² = (Sum of numbers) × (Difference of numbers)!",
-                visualSteps: [{label:"55² − 45²",val:"(55 + 45) × (55 − 45)",desc:"Factorise"},{label:"Sum & Diff",val:"100 × 10",desc:"Easy"},{label:"Answer",val:"1000",desc:"1000!"}],
+                visualSteps: [{label:"Problem",val:"55² − 45²",desc:"Use (sum) × (difference)"},{label:"Sum and gap",val:"(55 + 45) × (55 − 45)",desc:"100 × 10"},{label:"Multiply",val:"100 × 10 = 1000",desc:"100 × 10 is 1000, so 1000!"}],
                 examples: [{q:"15² − 14²",steps:["(15+14) × 1 = 29"],ans:"29"},{q:"31² − 29²",steps:["60 × 2 = 120"],ans:"120"},{q:"65² − 35²",steps:["100 × 30 = 3000"],ans:"3000"}],
                 warmup: {q:"21² − 19² = ?",ans:80,hint:"(21 + 19) × (21 − 19) = 40 × 2 = 80!"},
                 gen: (idx, m) => {
@@ -4683,7 +4683,7 @@
                 hookTitle: "Reverse Operations in 2 Seconds!",
                 concept: "To solve 3x + 7 = 28 in your head: subtract 7 first (21), then divide by 3 → x = 7!",
                 goldenRule: "For ax + b = c: Do (c − b) ÷ a! For ax − b = c: Do (c + b) ÷ a!",
-                visualSteps: [{label:"4x − 5 = 23",val:"23 + 5 = 28",desc:"Add 5 first"},{label:"Divide by 4",val:"28 ÷ 4 = 7",desc:"x = 7"},{label:"Check",val:"4(7)−5 = 23",desc:"7!"}],
+                visualSteps: [{label:"Problem",val:"4x − 5 = 23",desc:"Undo −5, then undo ×4"},{label:"Add 5",val:"23 + 5 = 28",desc:"4x = 28"},{label:"Divide by 4",val:"28 ÷ 4 = 7",desc:"28 ÷ 4 is 7, so x = 7!"}],
                 examples: [{q:"3x + 4 = 19",steps:["19 − 4 = 15","15 ÷ 3 = 5"],ans:"5"},{q:"5x − 6 = 29",steps:["29 + 6 = 35","35 ÷ 5 = 7"],ans:"7"},{q:"7x + 10 = 66",steps:["56 ÷ 7 = 8"],ans:"8"}],
                 warmup: {q:"Solve for x: 4x + 6 = 30",ans:6,hint:"30 − 6 = 24, then 24 ÷ 4 = 6!"},
                 gen: (idx, m) => {
@@ -4701,7 +4701,7 @@
                 hookTitle: "Subtract the Smaller x Term First!",
                 concept: "In 5x + 3 = 2x + 18, subtract 2x from both sides (3x + 3 = 18), then subtract 3 (3x = 15) → x = 5!",
                 goldenRule: "For ax + b = cx + d: x = (d − b) ÷ (a − c)!",
-                visualSteps: [{label:"6x + 2 = 4x + 14",val:"6x − 4x = 2x",desc:"x gap is 2x"},{label:"Number Gap",val:"14 − 2 = 12",desc:"12"},{label:"Divide",val:"12 ÷ 2 = 6",desc:"x = 6!"}],
+                visualSteps: [{label:"Problem",val:"6x + 2 = 4x + 14",desc:"Collect x, then numbers"},{label:"x gap",val:"6x − 4x = 2x",desc:"Left with 2x"},{label:"Divide",val:"12 ÷ 2 = 6",desc:"14 − 2 is 12, so x = 6!"}],
                 examples: [{q:"5x + 4 = 2x + 19",steps:["3x = 15 → x = 5"],ans:"5"},{q:"7x − 3 = 4x + 12",steps:["3x = 15 → x = 5"],ans:"5"},{q:"8x + 5 = 3x + 40",steps:["5x = 35 → x = 7"],ans:"7"}],
                 warmup: {q:"Solve x: 5x + 2 = 3x + 16",ans:7,hint:"2x = 14, so x = 7!"},
                 gen: (idx, m) => {
@@ -4720,7 +4720,7 @@
                 hookTitle: "Exponents First, Coefficient Second!",
                 concept: "To find 3x² when x = 4: NEVER do (3×4)²! Always square x first (4² = 16), then multiply by 3 → 48!",
                 goldenRule: "In ax²: Square x FIRST, then multiply by a!",
-                visualSteps: [{label:"2x² + 5 (for x=3)",val:"3² = 9",desc:"Square first"},{label:"Multiply by 2",val:"2 × 9 = 18",desc:"18"},{label:"Add 5",val:"18 + 5 = 23",desc:"23!"}],
+                visualSteps: [{label:"Problem",val:"2x² + 5 when x = 3",desc:"Square x first"},{label:"Square",val:"3 × 3 = 9",desc:"x² is 9"},{label:"Finish",val:"18 + 5 = 23",desc:"2 × 9 is 18, so 23!"}],
                 examples: [{q:"3x² when x = 2",steps:["3 × 4 = 12"],ans:"12"},{q:"x² − 4x when x = 6",steps:["36 − 24 = 12"],ans:"12"},{q:"2x² + 7 when x = 5",steps:["2(25) + 7 = 57"],ans:"57"}],
                 warmup: {q:"Evaluate 2x² + 3 when x = 4",ans:35,hint:"4² = 16, times 2 is 32, plus 3 = 35!"},
                 gen: (idx, m) => {
@@ -4736,7 +4736,7 @@
                 hookTitle: "Add (x + y) and (x − y) to Get 2x!",
                 concept: "If x + y = 20 and x − y = 6, adding them gives 2x = 26, so x = 13 (half the sum) and y = 7 (half the difference)!",
                 goldenRule: "Given x + y = S and x − y = D: x = (S + D) ÷ 2, and y = (S − D) ÷ 2!",
-                visualSteps: [{label:"x+y=18, x−y=4",val:"Add: 18 + 4 = 22",desc:"2x = 22"},{label:"Halve",val:"x = 11",desc:"11"},{label:"Find y",val:"y = 7",desc:"11!"}],
+                visualSteps: [{label:"Problem",val:"x + y = 18, x − y = 4",desc:"Add the two equations"},{label:"Add",val:"18 + 4 = 22",desc:"2x = 22"},{label:"Halve",val:"22 ÷ 2 = 11",desc:"22 ÷ 2 is 11, so x = 11!"}],
                 examples: [{q:"Find x: x+y=14, x−y=4",steps:["(14+4)÷2 = 9"],ans:"9"},{q:"Find x: x+y=30, x−y=10",steps:["(30+10)÷2 = 20"],ans:"20"},{q:"Find y: x+y=20, x−y=8",steps:["(20−8)÷2 = 6"],ans:"6"}],
                 warmup: {q:"Find x if x + y = 24 and x − y = 6",ans:15,hint:"(24 + 6) ÷ 2 = 15!"},
                 gen: (idx, m) => {
@@ -4751,7 +4751,7 @@
                 hookTitle: "Sum the Parts, Divide to Find 1 Share, Multiply!",
                 concept: "To share 60 in the ratio 2 : 3, add the parts (2 + 3 = 5 parts). 1 part = 60 ÷ 5 = 12. So the shares are 24 and 36!",
                 goldenRule: "1 Share = Total ÷ (a + b)!",
-                visualSteps: [{label:"Share 80 in 3:5",val:"3 + 5 = 8 parts",desc:"Total parts"},{label:"1 Part",val:"80 ÷ 8 = 10",desc:"10 per part"},{label:"Larger Share (5)",val:"5 × 10 = 50",desc:"50!"}],
+                visualSteps: [{label:"Problem",val:"Share 80 in 3:5",desc:"Find the larger share"},{label:"Parts",val:"3 + 5 = 8",desc:"8 equal parts"},{label:"Larger share",val:"5 × 10 = 50",desc:"80 ÷ 8 is 10, so 50!"}],
                 examples: [{q:"Larger share of 45 in 2:3",steps:["5 parts → 45÷5=9","3 × 9 = 27"],ans:"27"},{q:"Smaller share of 70 in 2:5",steps:["7 parts → 10","2 × 10 = 20"],ans:"20"},{q:"Larger share of 64 in 3:5",steps:["8 parts → 8","5 × 8 = 40"],ans:"40"}],
                 warmup: {q:"Larger share of 50 in ratio 2 : 3 = ?",ans:30,hint:"2+3=5 parts. 50÷5=10, times 3 = 30!"},
                 gen: (idx, m) => {
@@ -4793,7 +4793,7 @@
                 hookTitle: "Find 10% of the Original by Dividing!",
                 concept: "If a jacket is $72 AFTER a 10% discount, $72 is 90% of the original price! Divide 72 by 9 to get 10% ($8), then × 10 = $80!",
                 goldenRule: "After 10% off → Price is 90% (÷9 then ×10). After 20% off → Price is 80% (÷8 then ×10)!",
-                visualSteps: [{label:"After 20% off = 64",val:"64 is 80%",desc:"80% = 64"},{label:"Find 10%",val:"64 ÷ 8 = 8",desc:"10% is 8"},{label:"Original 100%",val:"8 × 10 = 80",desc:"80!"}],
+                visualSteps: [{label:"Problem",val:"After 20% off = 64",desc:"64 is 80% of the original"},{label:"Find 10%",val:"64 ÷ 8 = 8",desc:"80% ÷ 8 = 10%"},{label:"× 10",val:"8 × 10 = 80",desc:"8 × 10 is 80, so 80!"}],
                 examples: [{q:"Original if +10% gives 55",steps:["55 is 110% → ÷11=5 → 50"],ans:"50"},{q:"Original if −20% gives 40",steps:["40 is 80% → ÷8=5 → 50"],ans:"50"},{q:"Original if −25% gives 30",steps:["30 is 3/4 → 1/4=10 → 40"],ans:"40"}],
                 warmup: {q:"Original price if 10% off leaves 81 = ?",ans:90,hint:"81 is 90%, so 10% is 9 → 100% is 90!"},
                 gen: (idx, m) => {
@@ -4836,7 +4836,7 @@
                 hookTitle: "Plug in n and Add the Constant!",
                 concept: "If the nth term of a sequence is 4n − 3, then the 20th term is simply 4(20) − 3 = 77!",
                 goldenRule: "Substitute n into a×n + b!",
-                visualSteps: [{label:"Rule: 5n + 2",val:"Find 10th term",desc:"n = 10"},{label:"Multiply",val:"5 × 10 = 50",desc:"50"},{label:"Add 2",val:"52",desc:"52!"}],
+                visualSteps: [{label:"Problem",val:"10th term of 5n + 2",desc:"Plug in n = 10"},{label:"Multiply",val:"5 × 10 = 50",desc:"5n is 50"},{label:"Add 2",val:"50 + 2 = 52",desc:"50 + 2 is 52, so 52!"}],
                 examples: [{q:"10th term of 3n + 4",steps:["34"],ans:"34"},{q:"20th term of 5n − 2",steps:["98"],ans:"98"},{q:"15th term of 2n + 7",steps:["37"],ans:"37"}],
                 warmup: {q:"10th term of sequence 4n + 5 = ?",ans:45,hint:"4(10) + 5 = 45!"},
                 gen: (idx, m) => {
@@ -4852,7 +4852,7 @@
                 hookTitle: "n × (n + 1) Divided by 2!",
                 concept: "To add 1 + 2 + ... + 20, pair the ends: (20 × 21) ÷ 2 = 10 × 21 = 210!",
                 goldenRule: "Sum from 1 to n = n × (n + 1) ÷ 2! (Halve the even number first!)",
-                visualSteps: [{label:"1 + 2 + ... + 10",val:"(10 × 11) ÷ 2",desc:"Gauss formula"},{label:"Halve 10",val:"5 × 11",desc:"55"},{label:"Answer",val:"55",desc:"55!"}],
+                visualSteps: [{label:"Problem",val:"1 + 2 + … + 10",desc:"n × (n + 1) ÷ 2"},{label:"Formula",val:"(10 × 11) ÷ 2",desc:"Pair the ends"},{label:"Halve",val:"5 × 11 = 55",desc:"5 × 11 is 55, so 55!"}],
                 examples: [{q:"1 + 2 + ... + 8",steps:["(8×9)÷2 = 4×9 = 36"],ans:"36"},{q:"1 + 2 + ... + 12",steps:["6 × 13 = 78"],ans:"78"},{q:"1 + 2 + ... + 20",steps:["10 × 21 = 210"],ans:"210"}],
                 warmup: {q:"Sum of 1 + 2 + 3 + ... + 10 = ?",ans:55,hint:"(10 × 11) ÷ 2 = 55!"},
                 gen: (idx, m) => {
@@ -4866,7 +4866,7 @@
                 hookTitle: "Always Convert 'Mean' Into 'Total Sum' First!",
                 concept: "If 4 numbers have a mean of 10, their total sum MUST be 4 × 10 = 40! If three of them add to 28, the 4th number is 40 − 28 = 12!",
                 goldenRule: "Total Sum = Mean × Count!",
-                visualSteps: [{label:"Mean of 4 nums is 12",val:"Total = 4 × 12 = 48",desc:"Find Total"},{label:"First 3 sum to 35",val:"48 − 35 = 13",desc:"Subtract"},{label:"4th Number",val:"13",desc:"13!"}],
+                visualSteps: [{label:"Problem",val:"Mean of 4 nums is 12. First 3 sum to 35",desc:"Find the 4th number"},{label:"Total",val:"4 × 12 = 48",desc:"Mean × count"},{label:"Subtract",val:"48 − 35 = 13",desc:"48 − 35 is 13, so 13!"}],
                 examples: [{q:"3 nums have mean 10. Two sum to 18. 3rd?",steps:["30 − 18 = 12"],ans:"12"},{q:"5 nums have mean 8. Four sum to 31. 5th?",steps:["40 − 31 = 9"],ans:"9"},{q:"4 nums have mean 15. Total sum?",steps:["60"],ans:"60"}],
                 warmup: {q:"4 numbers have a mean of 11. Three add to 30. Find the 4th!",ans:14,hint:"Total = 4 × 11 = 44. 44 − 30 = 14!"},
                 gen: (idx, m) => {
@@ -4883,7 +4883,7 @@
                 hookTitle: "Expected Wins = Probability × Number of Trials!",
                 concept: "If the probability of winning a game is 0.3 (or 3/10), then in 50 games you expect to win 0.3 × 50 = 15 times!",
                 goldenRule: "Expected Frequency = Probability × Total Trials!",
-                visualSteps: [{label:"P = 0.4, Trials = 60",val:"0.4 × 60",desc:"4 tenths of 60"},{label:"Calculate",val:"4 × 6 = 24",desc:"24"},{label:"Answer",val:"24",desc:"24!"}],
+                visualSteps: [{label:"Problem",val:"Expected wins: P = 0.4, 60 trials",desc:"Multiply chance by trials"},{label:"× 60",val:"0.4 × 60",desc:"4 tenths of 60"},{label:"Calculate",val:"4 × 6 = 24",desc:"0.4 × 60 is 24, so 24!"}],
                 examples: [{q:"Expected heads in 80 flips (P=0.5)",steps:["40"],ans:"40"},{q:"Expected 6s in 60 rolls (P=1/6)",steps:["10"],ans:"10"},{q:"Expected wins in 40 tries (P=0.25)",steps:["10"],ans:"10"}],
                 warmup: {q:"Expected wins in 60 games if P(win) = 0.3?",ans:18,hint:"0.3 × 60 = 18!"},
                 gen: (idx, m) => {
@@ -4898,7 +4898,7 @@
                 hookTitle: "Cast Out Multiples of the Divisor!",
                 concept: "What is the remainder when 75 is divided by 8? The closest multiple of 8 below 75 is 72 (8 × 9), so the remainder is 75 − 72 = 3!",
                 goldenRule: "Remainder of A ÷ B = A minus the largest multiple of B below A!",
-                visualSteps: [{label:"53 mod 7 (53 ÷ 7 rem)",val:"7 × 7 = 49",desc:"Closest multiple"},{label:"Subtract",val:"53 − 49 = 4",desc:"Remainder 4"},{label:"Answer",val:"4",desc:"4!"}],
+                visualSteps: [{label:"Problem",val:"Remainder of 53 ÷ 7",desc:"Nearest 7× below 53"},{label:"Multiple",val:"7 × 7 = 49",desc:"7 sevens are 49"},{label:"Subtract",val:"53 − 49 = 4",desc:"53 − 49 is 4, so 4!"}],
                 examples: [{q:"Remainder of 38 ÷ 5",steps:["38 − 35 = 3"],ans:"3"},{q:"Remainder of 50 ÷ 7",steps:["50 − 49 = 1"],ans:"1"},{q:"Remainder of 67 ÷ 8",steps:["67 − 64 = 3"],ans:"3"}],
                 warmup: {q:"Remainder when 45 is divided by 7 = ?",ans:3,hint:"7 × 6 = 42, and 45 − 42 = 3!"},
                 gen: (idx, m) => {
@@ -4914,7 +4914,7 @@
                 hookTitle: "Convert 30 Mins to 0.5 Hours & Multiply!",
                 concept: "At 60 km/h, in 1.5 hours you travel 60 + 30 = 90 km! In 20 minutes (1/3 hour), you travel 60 ÷ 3 = 20 km!",
                 goldenRule: "Distance = Speed × Time  |  15 min = 1/4 hr  |  20 min = 1/3 hr  |  30 min = 1/2 hr!",
-                visualSteps: [{label:"80 km/h for 1.5 hrs",val:"80 + 40 = 120 km",desc:"1 hr + 0.5 hr"},{label:"60 km/h for 20 mins",val:"60 ÷ 3 = 20 km",desc:"1/3 hr"},{label:"Answer",val:"20",desc:"20!"}],
+                visualSteps: [{label:"Problem",val:"Distance at 80 km/h for 1.5 hrs",desc:"Distance = speed × time"},{label:"1 hour",val:"80 × 1 = 80",desc:"One hour is 80 km"},{label:"Add half",val:"80 + 40 = 120",desc:"Half of 80 is 40, so 120 km!"}],
                 examples: [{q:"Distance at 40 km/h for 2.5 hrs",steps:["80 + 20 = 100"],ans:"100"},{q:"Speed if 150 km in 3 hrs",steps:["150 ÷ 3 = 50"],ans:"50"},{q:"Distance at 60 km/h in 15 mins",steps:["60 ÷ 4 = 15"],ans:"15"}],
                 warmup: {q:"Distance at 60 km/h for 1.5 hours = ? km",ans:90,hint:"60 × 1.5 = 90 km!"},
                 gen: (idx, m) => {
@@ -4929,7 +4929,7 @@
                 hookTitle: "Scale Famous Triples Instead of Squaring!",
                 concept: "Every right-angled triangle follows a² + b² = c². Memorise the 3 golden triples: (3,4,5), (5,12,13), and (8,15,17)—plus their multiples like (6,8,10) and (9,12,15)!",
                 goldenRule: "Golden Triples: (3, 4, 5)  |  (5, 12, 13)  |  (8, 15, 17)!",
-                visualSteps: [{label:"Legs 6 and 8",val:"2 × (3, 4, 5)",desc:"Scaled by 2"},{label:"Hypotenuse",val:"2 × 5 = 10",desc:"10"},{label:"Legs 5 and 12",val:"Hypotenuse = 13",desc:"13!"}],
+                visualSteps: [{label:"Problem",val:"Hypotenuse for legs 6 and 8",desc:"This is a scaled 3-4-5 triangle"},{label:"Scale",val:"2 × (3, 4, 5)",desc:"6 and 8 are double 3 and 4"},{label:"Hypotenuse",val:"2 × 5 = 10",desc:"2 × 5 is 10, so 10!"}],
                 examples: [{q:"Hypotenuse for legs 3 and 4",steps:["5"],ans:"5"},{q:"Hypotenuse for legs 5 and 12",steps:["13"],ans:"13"},{q:"Missing leg if hyp=10, leg=6",steps:["8"],ans:"8"}],
                 warmup: {q:"Hypotenuse of right triangle with legs 6 and 8 = ?",ans:10,hint:"Double the (3, 4, 5) triple → 10!"},
                 gen: (idx, m) => {
@@ -4944,7 +4944,7 @@
                 hookTitle: "Exterior Angles Always Add to 360°!",
                 concept: "The exterior angle of any regular n-sided polygon is simply 360° ÷ n! And the interior angle is 180° − Exterior Angle!",
                 goldenRule: "Regular Exterior Angle = 360° ÷ Sides  |  Interior = 180° − Exterior!",
-                visualSteps: [{label:"Hexagon (6 sides)",val:"360° ÷ 6 = 60°",desc:"Exterior is 60°"},{label:"Interior",val:"180° − 60° = 120°",desc:"120°"},{label:"Octagon Ext",val:"360 ÷ 8 = 45°",desc:"45°!"}],
+                visualSteps: [{label:"Problem",val:"Interior angle of a regular hexagon",desc:"6 equal sides"},{label:"Exterior",val:"360° ÷ 6 = 60°",desc:"Exterior angles sum to 360°"},{label:"Interior",val:"180° − 60° = 120°",desc:"180 − 60 is 120, so 120°!"}],
                 examples: [{q:"Exterior angle of regular pentagon (5)",steps:["360 ÷ 5 = 72°"],ans:"72"},{q:"Exterior angle of regular decagon (10)",steps:["360 ÷ 10 = 36°"],ans:"36"},{q:"Interior angle of regular hexagon (6)",steps:["180 − 60 = 120°"],ans:"120"}],
                 warmup: {q:"Exterior angle of a regular 6-sided hexagon = ?°",ans:60,hint:"360 ÷ 6 = 60°!"},
                 gen: (idx, m) => {
@@ -4960,7 +4960,7 @@
                 hookTitle: "Midpoint = Average! Gradient = (y₂ − y₁) ÷ (x₂ − x₁)!",
                 concept: "The midpoint between x = 4 and x = 12 is (4 + 12) ÷ 2 = 8! And gradient (slope) is vertical rise divided by horizontal run.",
                 goldenRule: "Midpoint = (a + b) ÷ 2  |  Slope m = (Change in y) ÷ (Change in x)!",
-                visualSteps: [{label:"Points (2, 3) & (6, 15)",val:"Rise = 15 − 3 = 12",desc:"Change in y"},{label:"Run",val:"6 − 2 = 4",desc:"Change in x"},{label:"Slope",val:"12 ÷ 4 = 3",desc:"m = 3!"}],
+                visualSteps: [{label:"Problem",val:"Slope from (2, 3) to (6, 15)",desc:"Slope = rise ÷ run"},{label:"Rise",val:"15 − 3 = 12",desc:"Change in y"},{label:"÷ run",val:"12 ÷ 4 = 3",desc:"Run is 6 − 2 = 4, so slope 3!"}],
                 examples: [{q:"Midpoint of 6 and 18",steps:["(6+18)÷2 = 12"],ans:"12"},{q:"Slope from (1,2) to (4,14)",steps:["12 ÷ 3 = 4"],ans:"4"},{q:"Midpoint of −4 and 10",steps:["6 ÷ 2 = 3"],ans:"3"}],
                 warmup: {q:"Slope between (2, 5) and (5, 20) = ?",ans:5,hint:"Rise = 20 − 5 = 15, Run = 5 − 2 = 3 → 15 ÷ 3 = 5!"},
                 gen: (idx, m) => {
@@ -4977,7 +4977,7 @@
                 hookTitle: "Coefficient of π: Square r for Area, Double r for Circumference!",
                 concept: "When questions ask 'Area = ___π', just square the radius (r²)! When they ask 'Circumference = ___π', just double the radius (2r)!",
                 goldenRule: "Area = (r²)π  |  Circumference = (2r)π!",
-                visualSteps: [{label:"Radius r = 7",val:"Area = 7²π = 49π",desc:"r² = 49"},{label:"Circumference",val:"2(7)π = 14π",desc:"2r = 14"},{label:"Answer",val:"49 or 14",desc:"Instant!"}],
+                visualSteps: [{label:"Problem",val:"Area of circle r = 7, in π",desc:"Area = r² π"},{label:"Square r",val:"7 × 7 = 49",desc:"r² is 49"},{label:"Area",val:"49π",desc:"7 × 7 is 49, so 49π!"}],
                 examples: [{q:"If r = 6, Area = ___π",steps:["6² = 36"],ans:"36"},{q:"If r = 9, Circumference = ___π",steps:["2 × 9 = 18"],ans:"18"},{q:"If Area = 64π, radius r = ?",steps:["√64 = 8"],ans:"8"}],
                 warmup: {q:"If a circle has radius r = 5, Area = ___π",ans:25,hint:"r² = 5² = 25!"},
                 gen: (idx, m) => {
@@ -4993,7 +4993,7 @@
                 hookTitle: "A Cube Has 6 Identical Square Faces (6 × s²)!",
                 concept: "For a cube with side s, each face has area s², and there are 6 faces → Surface Area = 6s², Volume = s³! For a cuboid, multiply the 3 dimensions in the friendliest order!",
                 goldenRule: "Cube Surface Area = 6 × s²  |  Cube Volume = s³  |  Cuboid Volume = L × W × H!",
-                visualSteps: [{label:"Cube side s = 3",val:"One face = 3² = 9",desc:"9"},{label:"6 Faces",val:"6 × 9 = 54",desc:"Surface Area = 54"},{label:"Volume",val:"3³ = 27",desc:"27!"}],
+                visualSteps: [{label:"Problem",val:"Surface of cube side 3",desc:"A cube has 6 square faces"},{label:"One face",val:"3 × 3 = 9",desc:"Each face is 9"},{label:"6 faces",val:"6 × 9 = 54",desc:"6 × 9 is 54, so 54!"}],
                 examples: [{q:"Surface area of cube side 4",steps:["6 × 16 = 96"],ans:"96"},{q:"Volume of 5 × 7 × 2 cuboid",steps:["(5×2) × 7 = 70"],ans:"70"},{q:"Surface area of cube side 5",steps:["6 × 25 = 150"],ans:"150"}],
                 warmup: {q:"Total surface area of a cube with side 3cm = ?",ans:54,hint:"6 × 3² = 6 × 9 = 54!"},
                 gen: (idx, m) => {
@@ -5011,7 +5011,7 @@
                 hookTitle: "Combined Time = (A × B) ÷ (A + B)!",
                 concept: "If Pipe A fills a tank in 6 hours and Pipe B fills it in 3 hours, working together they take (6 × 3) ÷ (6 + 3) = 18 ÷ 9 = 2 hours!",
                 goldenRule: "Together Time = (Time A × Time B) ÷ (Time A + Time B)!",
-                visualSteps: [{label:"A = 6 hrs, B = 3 hrs",val:"Product: 6 × 3 = 18",desc:"Multiply"},{label:"Sum",val:"6 + 3 = 9",desc:"Add"},{label:"Divide",val:"18 ÷ 9 = 2 hrs",desc:"2!"}],
+                visualSteps: [{label:"Problem",val:"A = 6 hrs, B = 3 hrs, together?",desc:"Together = (A × B) ÷ (A + B)"},{label:"Product",val:"6 × 3 = 18",desc:"Multiply the times"},{label:"÷ sum",val:"18 ÷ 9 = 2",desc:"6 + 3 is 9, so 2 hours!"}],
                 examples: [{q:"A takes 4h, B takes 12h. Together?",steps:["48 ÷ 16 = 3"],ans:"3"},{q:"A takes 6h, B takes 6h. Together?",steps:["36 ÷ 12 = 3"],ans:"3"},{q:"A takes 10h, B takes 15h. Together?",steps:["150 ÷ 25 = 6"],ans:"6"}],
                 warmup: {q:"A takes 6 hrs, B takes 3 hrs. Working together = ? hrs",ans:2,hint:"(6 × 3) ÷ (6 + 3) = 18 ÷ 9 = 2!"},
                 gen: (idx, m) => {
@@ -5026,7 +5026,7 @@
                 hookTitle: "Product Is c, Sum Is b!",
                 concept: "To factorise x² + 7x + 12, find two numbers that multiply to 12 and add to 7 → 3 and 4!",
                 goldenRule: "Find p and q where p × q = Product and p + q = Sum!",
-                visualSteps: [{label:"Multiply to 15, Add to 8",val:"3 and 5",desc:"3×5=15, 3+5=8"},{label:"Larger Number",val:"5",desc:"5"},{label:"Answer",val:"5",desc:"5!"}],
+                visualSteps: [{label:"Problem",val:"Two numbers: × to 15, + to 8",desc:"Find the larger number"},{label:"Pair",val:"3 × 5 = 15",desc:"3 + 5 also equals 8"},{label:"Larger",val:"5",desc:"The pair is 3 and 5, so 5!"}],
                 examples: [{q:"Larger of two nums: × to 20, + to 9",steps:["4 and 5 → 5"],ans:"5"},{q:"Larger of two nums: × to 24, + to 10",steps:["4 and 6 → 6"],ans:"6"},{q:"Larger of two nums: × to 18, + to 9",steps:["3 and 6 → 6"],ans:"6"}],
                 warmup: {q:"Larger number if Product = 12 and Sum = 7?",ans:4,hint:"3 and 4 multiply to 12 and add to 7 → larger is 4!"},
                 gen: (idx, m) => {
@@ -5041,7 +5041,7 @@
                 hookTitle: "Pair Equal Roots to Free the Number!",
                 concept: "√5 × √5 = 5! And √2 × √8 = √16 = 4! Combine the numbers under one root sign and take the square root.",
                 goldenRule: "√a × √b = √(a × b)!",
-                visualSteps: [{label:"√3 × √12",val:"√(3 × 12) = √36",desc:"Combine"},{label:"Root",val:"6",desc:"6"},{label:"(2√3)²",val:"4 × 3 = 12",desc:"12!"}],
+                visualSteps: [{label:"Problem",val:"√3 × √12",desc:"Combine under one root"},{label:"Multiply",val:"√(3 × 12) = √36",desc:"3 × 12 is 36"},{label:"Root",val:"√36 = 6",desc:"√36 is 6, so 6!"}],
                 examples: [{q:"√2 × √18",steps:["√36 = 6"],ans:"6"},{q:"√3 × √27",steps:["√81 = 9"],ans:"9"},{q:"(3√2)²",steps:["9 × 2 = 18"],ans:"18"}],
                 warmup: {q:"√2 × √32 = ?",ans:8,hint:"√(2 × 32) = √64 = 8!"},
                 gen: (idx, m) => {
@@ -5056,7 +5056,7 @@
                 hookTitle: "Unleash Full Vedic & Algebraic Grandmaster Speed!",
                 concept: "Today's Boss Sprint combines Vedic Base-100 multiplication, Difference of Squares, Linear & Simultaneous Equations, Indices, Ratios, and Olympiad Shortcuts!",
                 goldenRule: "Spot the algebraic or Vedic identity first—never brute-force!",
-                visualSteps: [{label:"Cards 1–12",val:"Vedic & Squares",desc:"Base 100"},{label:"Cards 13–24",val:"Algebra & Indices",desc:"Equations"},{label:"Cards 25–35",val:"Olympiad Boss",desc:"Gold Medal!"}],
+                visualSteps: [{label:"Problem",val:"96 × 97",desc:"Both sit below 100"},{label:"Cross-subtract",val:"96 − 3 = 93",desc:"96 minus the other gap of 3"},{label:"Gaps ×",val:"4 × 3 = 12",desc:"4 × 3 is 12, so 9312!"}],
                 examples: [{q:"96 × 97",steps:["9312"],ans:"9312"},{q:"31² − 29²",steps:["120"],ans:"120"},{q:"Solve 4x − 5 = 23",steps:["7"],ans:"7"}],
                 warmup: {q:"98 × 96 = ?",ans:9408,hint:"98−4=94, and 2×4=08 → 9408!"},
                 gen: (idx, m) => ADVANCED_TOPICS_30[idx % 29].gen(idx, m)
@@ -5122,6 +5122,10 @@
 
         function lessonStepDisplayVal(step, dayData, index) {
             const steps = (dayData && dayData.visualSteps) || [];
+            if (index === 0) {
+                const val = String((step && step.val) || '').trim();
+                return val.replace(/\s*=\s*\?\s*$/, '').trim() || val;
+            }
             if (index === steps.length - 1) return extractLessonAnswer(step, dayData);
             return String((step && step.val) || '').trim();
         }
