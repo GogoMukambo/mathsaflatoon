@@ -8626,32 +8626,7 @@
             },
 
             bindCoursePageSwipe() {
-                if (this._courseSwipeBound) return;
                 this._courseSwipeBound = true;
-                const view = document.getElementById('coursePageView');
-                if (!view) return;
-                let startX = 0;
-                let startY = 0;
-                let tracking = false;
-                view.addEventListener('touchstart', (e) => {
-                    if (!this.isPhoneBrowser() || view.classList.contains('hidden')) return;
-                    const touch = e.changedTouches && e.changedTouches[0];
-                    if (!touch) return;
-                    tracking = true;
-                    startX = touch.clientX;
-                    startY = touch.clientY;
-                }, { passive: true });
-                view.addEventListener('touchend', (e) => {
-                    if (!tracking) return;
-                    tracking = false;
-                    if (!this.isPhoneBrowser() || view.classList.contains('hidden')) return;
-                    const touch = e.changedTouches && e.changedTouches[0];
-                    if (!touch) return;
-                    const dx = touch.clientX - startX;
-                    const dy = touch.clientY - startY;
-                    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
-                    this.changeTopicPage(dx < 0 ? 1 : -1);
-                }, { passive: true });
             },
 
             changeTopicPage(delta) {
@@ -8688,6 +8663,65 @@
                 this._topicPageAnimTimer = setTimeout(finish, 240);
             },
 
+            roadmapDayCardHtml(cid, d, prog, continueDay) {
+                const dayObj = getDayModuleData(cid, d);
+                const p = prog[d];
+                const isDone = p && p.completed;
+                const isBoss = (d % 30 === 0 || d % 10 === 0);
+                const isContinue = d === continueDay;
+
+                let medalBadgeHtml = `<span class="roadmap-medal-pill roadmap-medal-pill--none text-[11px] font-bold px-2 py-0.5 rounded-lg">No Medal</span>`;
+                if (isDone) {
+                    if (p.medal === 'gold') {
+                        medalBadgeHtml = `<span class="roadmap-medal-pill medal-gold text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg flex items-center gap-1">🥇 GOLD</span>`;
+                    } else if (p.medal === 'silver') {
+                        medalBadgeHtml = `<span class="roadmap-medal-pill medal-silver text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg flex items-center gap-1">🥈 SILVER</span>`;
+                    } else {
+                        medalBadgeHtml = `<span class="roadmap-medal-pill medal-bronze text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg flex items-center gap-1">🥉 BRONZE</span>`;
+                    }
+                } else if (isContinue) {
+                    medalBadgeHtml = `<span class="roadmap-medal-pill roadmap-medal-pill--continue text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg">CONTINUE</span>`;
+                }
+
+                const borderCls = isContinue
+                    ? 'border-amber-500 ring-4 ring-amber-400/30'
+                    : (isDone ? 'border-emerald-400' : isBoss ? 'border-amber-400' : 'border-sky-300/80');
+                const dayPillCls = isContinue
+                    ? 'roadmap-day-pill roadmap-day-pill--next'
+                    : isBoss
+                        ? 'roadmap-day-pill roadmap-day-pill--boss'
+                        : 'roadmap-day-pill';
+
+                return `
+                    <div onclick="app.openDay(${d})" class="roadmap-day-card group liquid-glass-tile rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 lg:p-6 border-2 ${borderCls} cursor-pointer flex flex-col justify-between min-h-0 overflow-hidden" data-day="${d}">
+                        <div class="min-h-0">
+                            <div class="flex items-center justify-between gap-2 mb-1.5 sm:mb-3">
+                                <span class="roadmap-day-pill font-heading font-bold text-[11px] sm:text-sm px-2.5 sm:px-3 py-1 rounded-lg sm:rounded-xl shrink-0 border ${dayPillCls}">
+                                    ${isBoss ? '<i class="fa-solid fa-crown mr-1"></i>' : ''}${isContinue ? 'NEXT · ' : ''}DAY ${d}
+                                </span>
+                                ${medalBadgeHtml}
+                            </div>
+                            <h4 class="roadmap-day-title font-heading font-bold text-base sm:text-xl lg:text-2xl text-slate-900 group-hover:text-indigo-600 transition leading-snug mb-1 line-clamp-2">
+                                ${dayObj.title}
+                            </h4>
+                            <p class="roadmap-day-hook text-[11px] sm:text-sm text-slate-500 line-clamp-1">
+                                ${dayObj.hookTitle}
+                            </p>
+                        </div>
+
+                        <div class="mt-auto pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] sm:text-sm shrink-0">
+                            ${isDone
+                                ? `<span class="text-emerald-700 font-bold"><i class="fa-solid fa-check-circle mr-1"></i>${p.bestScore}/35</span>`
+                                : `<span class="text-slate-500 font-semibold">35 Questions</span>`
+                            }
+                            <span class="font-heading font-bold ${isContinue ? 'text-amber-700' : 'text-indigo-600'} group-hover:translate-x-1 transition-transform">
+                                ${isContinue ? 'Continue →' : 'Start →'}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            },
+
             renderRoadmap() {
                 const container = document.getElementById('roadmapContainer');
                 if (!container) return;
@@ -8699,6 +8733,7 @@
                 const page = Math.max(0, Math.min(9, this.topicPage || 0));
                 const startDay = page * 6 + 1;
                 const endDay = Math.min(60, startDay + 5);
+                const phoneBrowser = this.isPhoneBrowser();
 
                 const heading = document.getElementById('roadmapMainHeading');
                 const prevBtns = [
@@ -8710,73 +8745,42 @@
                     document.getElementById('nextTopicPageBtnMobile')
                 ];
 
-                if (heading) heading.textContent = `${courseMeta.name} - Days ${startDay} to ${endDay}`;
-                prevBtns.forEach(btn => { if (btn) btn.disabled = (page === 0); });
-                nextBtns.forEach(btn => { if (btn) btn.disabled = (page === 9); });
+                if (heading) {
+                    heading.textContent = phoneBrowser
+                        ? `${courseMeta.name} · 10 weeks`
+                        : `${courseMeta.name} - Days ${startDay} to ${endDay}`;
+                }
+                prevBtns.forEach(btn => { if (btn) btn.disabled = phoneBrowser || (page === 0); });
+                nextBtns.forEach(btn => { if (btn) btn.disabled = phoneBrowser || (page === 9); });
 
                 const continueDay = this.getContinueDay(cid);
                 let daysHtml = '';
-                for (let d = startDay; d <= endDay; d++) {
-                    const dayObj = getDayModuleData(cid, d);
-                    const p = prog[d];
-                    const isDone = p && p.completed;
-                    const isBoss = (d % 30 === 0 || d % 10 === 0);
-                    const isContinue = d === continueDay;
-
-                    let medalBadgeHtml = `<span class="roadmap-medal-pill roadmap-medal-pill--none text-[11px] font-bold px-2 py-0.5 rounded-lg">No Medal</span>`;
-                    if (isDone) {
-                        if (p.medal === 'gold') {
-                            medalBadgeHtml = `<span class="roadmap-medal-pill medal-gold text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg flex items-center gap-1">🥇 GOLD</span>`;
-                        } else if (p.medal === 'silver') {
-                            medalBadgeHtml = `<span class="roadmap-medal-pill medal-silver text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg flex items-center gap-1">🥈 SILVER</span>`;
-                        } else {
-                            medalBadgeHtml = `<span class="roadmap-medal-pill medal-bronze text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg flex items-center gap-1">🥉 BRONZE</span>`;
+                if (phoneBrowser) {
+                    for (let week = 0; week < 10; week++) {
+                        const wStart = week * 6 + 1;
+                        const wEnd = wStart + 5;
+                        daysHtml += `<section class="roadmap-week-block" data-week="${week + 1}">
+                            <h4 class="roadmap-week-heading">Week ${week + 1} · Days ${wStart}–${wEnd}</h4>
+                            <div class="roadmap-week-days">`;
+                        for (let d = wStart; d <= wEnd; d++) {
+                            daysHtml += this.roadmapDayCardHtml(cid, d, prog, continueDay);
                         }
-                    } else if (isContinue) {
-                        medalBadgeHtml = `<span class="roadmap-medal-pill roadmap-medal-pill--continue text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg">CONTINUE</span>`;
+                        daysHtml += `</div></section>`;
                     }
-
-                    const borderCls = isContinue
-                        ? 'border-amber-500 ring-4 ring-amber-400/30'
-                        : (isDone ? 'border-emerald-400' : isBoss ? 'border-amber-400' : 'border-sky-300/80');
-                    const dayPillCls = isContinue
-                        ? 'roadmap-day-pill roadmap-day-pill--next'
-                        : isBoss
-                            ? 'roadmap-day-pill roadmap-day-pill--boss'
-                            : 'roadmap-day-pill';
-
-                    daysHtml += `
-                        <div onclick="app.openDay(${d})" class="roadmap-day-card group liquid-glass-tile rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 lg:p-6 border-2 ${borderCls} cursor-pointer flex flex-col justify-between min-h-0 overflow-hidden">
-                            <div class="min-h-0">
-                                <div class="flex items-center justify-between gap-2 mb-1.5 sm:mb-3">
-                                    <span class="roadmap-day-pill font-heading font-bold text-[11px] sm:text-sm px-2.5 sm:px-3 py-1 rounded-lg sm:rounded-xl shrink-0 border ${dayPillCls}">
-                                        ${isBoss ? '<i class="fa-solid fa-crown mr-1"></i>' : ''}${isContinue ? 'NEXT · ' : ''}DAY ${d}
-                                    </span>
-                                    ${medalBadgeHtml}
-                                </div>
-                                <h4 class="roadmap-day-title font-heading font-bold text-base sm:text-xl lg:text-2xl text-slate-900 group-hover:text-indigo-600 transition leading-snug mb-1 line-clamp-2">
-                                    ${dayObj.title}
-                                </h4>
-                                <p class="roadmap-day-hook text-[11px] sm:text-sm text-slate-500 line-clamp-1">
-                                    ${dayObj.hookTitle}
-                                </p>
-                            </div>
-
-                            <div class="mt-auto pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] sm:text-sm shrink-0">
-                                ${isDone
-                                    ? `<span class="text-emerald-700 font-bold"><i class="fa-solid fa-check-circle mr-1"></i>${p.bestScore}/35</span>`
-                                    : `<span class="text-slate-500 font-semibold">35 Questions</span>`
-                                }
-                                <span class="font-heading font-bold ${isContinue ? 'text-amber-700' : 'text-indigo-600'} group-hover:translate-x-1 transition-transform">
-                                    ${isContinue ? 'Continue →' : 'Start →'}
-                                </span>
-                            </div>
-                        </div>
-                    `;
+                } else {
+                    for (let d = startDay; d <= endDay; d++) {
+                        daysHtml += this.roadmapDayCardHtml(cid, d, prog, continueDay);
+                    }
                 }
 
                 container.innerHTML = daysHtml;
                 this.renderCourseQuickGames();
+                if (phoneBrowser && continueDay) {
+                    const nextCard = container.querySelector(`[data-day="${continueDay}"]`);
+                    if (nextCard) {
+                        requestAnimationFrame(() => nextCard.scrollIntoView({ block: 'center', behavior: 'auto' }));
+                    }
+                }
             },
 
 
@@ -10358,31 +10362,67 @@
             flex: 1 1 auto !important;
         }
         html[data-platform="phone"]:not([data-app="android"]) #coursePageView .course-days-shell {
+            display: flex !important;
+            flex-direction: column !important;
             flex: 1 1 auto !important;
             height: auto !important;
             min-height: 0 !important;
-            grid-template-rows: auto minmax(0, 1fr);
+            grid-template: none !important;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView .course-days-prev,
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView .course-days-next,
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView .course-page-pager-mobile {
+            display: none !important;
         }
         html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer {
+            display: flex !important;
+            flex-direction: column !important;
+            flex: 1 1 auto !important;
             height: 100% !important;
             min-height: 0 !important;
-            align-content: stretch !important;
-            grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
-            overflow: hidden !important;
+            grid-template-columns: none !important;
+            grid-template-rows: none !important;
+            align-content: start !important;
+            gap: 1.1rem !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            padding-bottom: 1.25rem !important;
         }
-        @keyframes topicPageOutLeft { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-22%); } }
-        @keyframes topicPageOutRight { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(22%); } }
-        @keyframes topicPageInRight { from { opacity: 0; transform: translateX(22%); } to { opacity: 1; transform: translateX(0); } }
-        @keyframes topicPageInLeft { from { opacity: 0; transform: translateX(-22%); } to { opacity: 1; transform: translateX(0); } }
-        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer.topic-page-out-left { animation: topicPageOutLeft 0.2s ease-in forwards; }
-        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer.topic-page-out-right { animation: topicPageOutRight 0.2s ease-in forwards; }
-        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer.topic-page-in-right { animation: topicPageInRight 0.26s ease-out; }
-        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer.topic-page-in-left { animation: topicPageInLeft 0.26s ease-out; }
-        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer > .roadmap-day-card {
-            height: 100% !important;
-            min-height: 0 !important;
+        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer .roadmap-week-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            flex: none;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer .roadmap-week-heading {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            margin: 0;
+            padding: 0.45rem 0.7rem;
+            border-radius: 0.7rem;
+            background: rgba(15, 23, 42, 0.94);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            color: #fde68a;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer .roadmap-week-days {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer .roadmap-day-card {
+            height: auto !important;
+            min-height: 10.5rem !important;
             max-height: none !important;
-            padding: 0.75rem 0.8rem !important;
+            width: 100% !important;
+            padding: 1rem 1.05rem !important;
         }
         html[data-platform="phone"]:not([data-app="android"]) #roadmapContainer .roadmap-day-pill {
             font-size: 0.82rem !important;
@@ -10808,6 +10848,25 @@
                 width: 100%;
                 height: auto !important;
                 overflow: visible !important;
+            }
+            html[data-platform="phone"]:not([data-app="android"]) #coursePageView .course-page-pager-mobile {
+                display: none !important;
+            }
+            html[data-platform="phone"]:not([data-app="android"]) #coursePageView #roadmapContainer {
+                display: flex !important;
+                flex-direction: column !important;
+                grid-template-columns: none !important;
+                grid-template-rows: none !important;
+                gap: 1.1rem !important;
+                width: 100%;
+                height: 100% !important;
+                min-height: 0 !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+            }
+            html[data-platform="phone"]:not([data-app="android"]) #coursePageView #roadmapContainer .roadmap-day-card {
+                width: 100% !important;
+                min-height: 10.5rem !important;
             }
         }
         html[data-platform="phone"] #threeStageCardsGrid .liquid-glass-tile {
