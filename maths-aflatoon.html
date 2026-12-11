@@ -37,6 +37,8 @@
         })();
     </script>
     <title>Aflatoon Mental Maths Academy | 3-Stage 60-Day Speed Mastery (₹99/-)</title>
+    <link rel="icon" href="images/aflatoon-bolt.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/aflatoon-bolt.svg">
     <script src="auth-config.js"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
@@ -954,6 +956,13 @@
             color: #facc15;
             -webkit-text-fill-color: #facc15;
             animation: aflatoonBoltZap 1.1s ease-in-out infinite;
+        }
+        .aflatoon-logo {
+            width: 36px;
+            height: 36px;
+            display: block;
+            flex-shrink: 0;
+            border-radius: 10px;
         }
 
         /* Medal Gradient Badges */
@@ -2119,6 +2128,36 @@
         html[data-aflatoon-dark="1"] #roadmapContainer .roadmap-day-card[class*="border-sky"] {
             border-color: rgba(125, 211, 252, 0.45) !important;
         }
+        html[data-aflatoon-dark="1"] #roadmapContainer .roadmap-day-card.roadmap-day-card--todo {
+            background: rgba(148, 163, 184, 0.12) !important;
+            border-color: rgba(148, 163, 184, 0.55) !important;
+            box-shadow: inset 4px 0 0 #94a3b8, 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+        }
+        html[data-aflatoon-dark="1"] #roadmapContainer .roadmap-day-card.roadmap-day-card--progress {
+            background: rgba(245, 158, 11, 0.16) !important;
+            border-color: rgba(251, 191, 36, 0.75) !important;
+            box-shadow: inset 4px 0 0 #fbbf24, 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+        }
+        html[data-aflatoon-dark="1"] #roadmapContainer .roadmap-day-card.roadmap-day-card--done {
+            background: rgba(16, 185, 129, 0.16) !important;
+            border-color: rgba(52, 211, 153, 0.75) !important;
+            box-shadow: inset 4px 0 0 #34d399, 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+        }
+        html[data-aflatoon-dark="1"] .roadmap-status--todo {
+            background: rgba(148, 163, 184, 0.2) !important;
+            color: #e2e8f0 !important;
+            -webkit-text-fill-color: #e2e8f0 !important;
+        }
+        html[data-aflatoon-dark="1"] .roadmap-status--progress {
+            background: rgba(245, 158, 11, 0.22) !important;
+            color: #fde68a !important;
+            -webkit-text-fill-color: #fde68a !important;
+        }
+        html[data-aflatoon-dark="1"] .roadmap-status--done {
+            background: rgba(16, 185, 129, 0.22) !important;
+            color: #a7f3d0 !important;
+            -webkit-text-fill-color: #a7f3d0 !important;
+        }
         html[data-aflatoon-dark="1"] .liquid-glass-dark,
         html[data-aflatoon-dark="1"] body.theme-liquid .liquid-glass-dark,
         html[data-aflatoon-dark="1"] .home-shell.liquid-glass-dark {
@@ -2575,6 +2614,64 @@
             color: #1c1917;
             -webkit-text-fill-color: #1c1917;
         }
+        .roadmap-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-left: auto;
+        }
+        .roadmap-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            padding: 0.28rem 0.55rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .roadmap-status::before {
+            content: "";
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 999px;
+            background: currentColor;
+        }
+        .roadmap-status--todo {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #475569;
+            -webkit-text-fill-color: #475569;
+        }
+        .roadmap-status--progress {
+            background: #fffbeb;
+            border-color: #f59e0b;
+            color: #92400e;
+            -webkit-text-fill-color: #92400e;
+        }
+        .roadmap-status--done {
+            background: #ecfdf5;
+            border-color: #34d399;
+            color: #065f46;
+            -webkit-text-fill-color: #065f46;
+        }
+        #roadmapContainer .roadmap-day-card--todo {
+            background: #f8fafc !important;
+            border-color: #94a3b8 !important;
+        }
+        #roadmapContainer .roadmap-day-card--progress {
+            background: #fffbeb !important;
+            border-color: #d97706 !important;
+            box-shadow: inset 4px 0 0 #f59e0b;
+        }
+        #roadmapContainer .roadmap-day-card--done {
+            background: #ecfdf5 !important;
+            border-color: #059669 !important;
+            box-shadow: inset 4px 0 0 #10b981;
+        }
 
         html[data-aflatoon-dark="1"] body.theme-original .liquid-glass-tile .roadmap-day-pill,
         html[data-aflatoon-dark="1"] body.theme-liquid .liquid-glass-tile .roadmap-day-pill,
@@ -2686,8 +2783,9 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-1.5 sm:gap-4">
             <!-- Brand Title: Maths (Black) + Aflatoon (Multicolour) -->
             <div class="flex items-center min-w-0 shrink">
-                <span class="inline-flex items-baseline cursor-pointer" onclick="app.showHomePage()">
-                    <span class="font-heading font-bold text-lg sm:text-2xl tracking-tight text-black">Maths</span><span class="aflatoon-magic text-lg sm:text-2xl tracking-tight"><i class="fa-solid fa-bolt aflatoon-bolt"></i>Aflatoon</span>
+                <span class="inline-flex items-center gap-2 min-w-0 cursor-pointer" onclick="app.showHomePage()">
+                    <img class="aflatoon-logo" src="images/aflatoon-bolt.svg" alt="" width="36" height="36">
+                    <span class="font-heading font-bold text-lg sm:text-2xl tracking-tight text-black">Maths</span><span class="aflatoon-magic text-lg sm:text-2xl tracking-tight">Aflatoon</span>
                 </span>
             </div>
 
@@ -2780,7 +2878,7 @@
                         </h1>
                         <p class="home-hero-tagline mx-auto lg:mx-0"><i class="fa-solid fa-bolt" aria-hidden="true"></i> The best place to learn mental maths</p>
                         <p class="home-hero-copy mx-auto lg:mx-0">
-                            Just 10 minutes a day can make you a maths wizard. Learn one visual trick, then race through 35 questions and earn medals.
+                            Just 10 minutes a day can make you a maths wizard. Learn one visual trick, then race through 20 questions and earn medals.
                         </p>
                         <div class="home-cta-row justify-center lg:justify-start pt-1">
                             <button type="button" onclick="app.openDiagnosticModal()" class="home-cta home-cta-ink btn-3d-amber">Quick assessment ↗</button>
@@ -2824,7 +2922,7 @@
                                 <div id="heroTryDayNum" class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-heading font-bold text-sm shrink-0">4</div>
                                 <div class="min-w-0">
                                     <div id="heroTryTitle" class="text-xs font-bold truncate">Try Advanced Day 4!</div>
-                                    <div class="text-[11px] opacity-70">Lesson + 35 Flashcards</div>
+                                    <div class="text-[11px] opacity-70">Lesson + 20 Flashcards</div>
                                 </div>
                             </div>
                             <button id="heroTryBtn" type="button" onclick="app.openHeroChallengeDay()" class="theme-accent-btn bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-full transition shrink-0">
@@ -2890,6 +2988,11 @@
                         </button>
                     </div>
                     <h3 id="roadmapMainHeading" class="page-header-title font-heading text-xl sm:text-2xl font-bold text-white">Foundation Course - Days 1 to 6</h3>
+                    <div class="roadmap-legend" aria-label="Day status">
+                        <span class="roadmap-status roadmap-status--todo">Not started</span>
+                        <span class="roadmap-status roadmap-status--progress">In progress</span>
+                        <span class="roadmap-status roadmap-status--done">Completed</span>
+                    </div>
                 </div>
 
                 <!-- Day browser: side arrows on desktop, top pager on phone -->
@@ -2958,7 +3061,7 @@
                     </button>
                     <button id="tabBtnPractice" onclick="app.switchDayTab('practice')" class="px-5 py-3 font-heading font-bold text-sm sm:text-base rounded-t-2xl transition flex items-center gap-2 border-b-4 border-transparent text-indigo-300 hover:text-white hover:bg-white/5">
                         <i class="fa-solid fa-medal text-amber-400"></i>
-                        <span class="tab-label-full">Step 2: 35-Question Medal Sprint</span>
+                        <span class="tab-label-full">Step 2: 20-Question Medal Sprint</span>
                         <span class="tab-label-short hidden">Sprint</span>
                         <span class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded-full day-tab-medal">🥇🥈🥉</span>
                     </button>
@@ -2993,7 +3096,7 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
-                            <span id="lessonTargetTimeBadge" class="bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold px-3 py-1.5 rounded-full">🥇 Gold: ≥31/35</span>
+                            <span id="lessonTargetTimeBadge" class="bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold px-3 py-1.5 rounded-full" title="Gold: 18/20 in 2:00 or less. Silver: 15/20. Bronze: finish the sprint.">🥇 ≥18/20 · 🥈 ≥15 · 🥉 finish</span>
                             <button type="button" id="lessonSkipBtn" class="text-[11px] font-bold text-slate-600 hover:text-indigo-700 bg-slate-100 hover:bg-indigo-50 px-2.5 py-1.5 rounded-xl transition border border-slate-200" title="Show all steps and examples now">
                                 Skip
                             </button>
@@ -3047,7 +3150,7 @@
                             <span>More examples</span>
                         </button>
                         <button type="button" id="lessonStartSprintBtn" class="w-full btn-3d-indigo text-white font-heading font-bold text-sm sm:text-base py-3 sm:py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2">
-                            <span class="lesson-sprint-label-full">Start 35-Question Sprint</span>
+                            <span class="lesson-sprint-label-full">Start 20-Question Sprint</span>
                             <span class="lesson-sprint-label-short">Start sprint</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
@@ -3074,7 +3177,7 @@
                 <div id="lessonExamplesModalHost" class="lesson-examples-body flex-1 min-h-0 overflow-y-auto"></div>
                 <div class="lesson-examples-footer shrink-0">
                     <button type="button" id="lessonExamplesStartSprintBtn" class="w-full btn-3d-indigo text-white font-heading font-bold text-base py-3.5 px-5 rounded-2xl flex items-center justify-center gap-2">
-                        <span>Start 35-Question Sprint</span>
+                        <span>Start 20-Question Sprint</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
@@ -3089,7 +3192,7 @@
             <div class="sprint-popup-topbar no-print hidden items-center justify-between gap-2 mb-3 shrink-0">
                 <div class="min-w-0">
                     <p class="text-[10px] font-extrabold uppercase tracking-widest text-amber-700">Sprint</p>
-                    <p id="sprintPopupDayLabel" class="font-heading text-sm font-bold text-slate-900 truncate">Day 1 · 35 questions</p>
+                    <p id="sprintPopupDayLabel" class="font-heading text-sm font-bold text-slate-900 truncate">Day 1 · 20 questions</p>
                 </div>
                 <button type="button" id="sprintPopupCloseBtn" onclick="app.requestCloseSprintPopup()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center" aria-label="Close sprint" title="Close sprint">
                     <i class="fa-solid fa-xmark"></i>
@@ -3102,7 +3205,7 @@
                     <!-- Card Counter Badge -->
                     <div class="flex items-center gap-2">
                         <span class="bg-indigo-600 text-white font-heading font-bold text-sm px-3.5 py-1.5 rounded-xl">
-                            Question <span id="fcCurrentIndex">1</span> of 35
+                            Question <span id="fcCurrentIndex">1</span> of 20
                         </span>
                     </div>
 
@@ -3120,7 +3223,7 @@
 
                         <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-emerald-800" title="Correct Score">
                             <i class="fa-solid fa-check-circle text-emerald-600"></i>
-                            <span id="fcScoreDisplay">0 / 35</span>
+                            <span id="fcScoreDisplay">0 / 20</span>
                         </div>
                     </div>
 
@@ -3130,13 +3233,13 @@
                             <i id="fcModeToggleIcon" class="fa-solid fa-list-check"></i>
                             <span id="fcModeToggleText">Mode: 4-Choice</span>
                         </button>
-                        <button onclick="app.initFlashcardSession(true)" class="text-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 px-2.5 py-1.5 rounded-xl transition" title="Shuffle & Restart 35 Questions">
+                        <button onclick="app.initFlashcardSession(true)" class="text-xs font-bold bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 px-2.5 py-1.5 rounded-xl transition" title="Shuffle & Restart 20 Questions">
                             <i class="fa-solid fa-shuffle"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- 35-Card Progress Bar -->
+                <!-- 20-Card Progress Bar -->
                 <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
                     <div id="fcProgressBar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 rounded-full transition-all duration-200" style="width: 2%"></div>
                 </div>
@@ -3247,7 +3350,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
                     <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
                         <div class="text-xs font-bold text-slate-400 uppercase">Final Score</div>
-                        <div id="celFinalScore" class="font-heading text-3xl font-bold text-emerald-600 mt-1">33 / 35</div>
+                        <div id="celFinalScore" class="font-heading text-3xl font-bold text-emerald-600 mt-1">18 / 20</div>
                     </div>
                     <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
                         <div class="text-xs font-bold text-slate-400 uppercase">Medal Awarded</div>
@@ -3778,7 +3881,7 @@
                 id: 'beginner',
                 name: 'Beginner Course',
                 levelBadge: 'Number Sense & Tables',
-                durationLabel: '60-Day Program (2 Months • 2,100 Questions)',
+                durationLabel: '60-Day Program (2 Months • 1,200 Questions)',
                 priceLabel: '₹99/-',
                 themeColor: 'emerald',
                 badgeBg: 'bg-emerald-600',
@@ -3800,7 +3903,7 @@
                 id: 'foundation',
                 name: 'Foundation Course',
                 levelBadge: 'Speed Hacks, Fractions & %',
-                durationLabel: '60-Day Program (2 Months • 2,100 Questions)',
+                durationLabel: '60-Day Program (2 Months • 1,200 Questions)',
                 priceLabel: '₹99/-',
                 themeColor: 'indigo',
                 badgeBg: 'bg-indigo-600',
@@ -3822,7 +3925,7 @@
                 id: 'advanced',
                 name: 'Advanced Course',
                 levelBadge: 'Vedic Maths, Algebra & Olympiad',
-                durationLabel: '60-Day Program (2 Months • 2,100 Questions)',
+                durationLabel: '60-Day Program (2 Months • 1,200 Questions)',
                 priceLabel: '₹99/-',
                 themeColor: 'purple',
                 badgeBg: 'bg-purple-600',
@@ -4312,7 +4415,7 @@
                 subtitle: "Mix all your Beginner tricks for the Gold Medal!",
                 hookTitle: "Championship Day: Trust Your Fast Brain!",
                 concept: "Today is your Monthly Boss Sprint! You'll face a mix of number bonds, doubles, +9/-9 jumps, times tables, halving, money, and time.",
-                goldenRule: "Stay calm, spot the pattern, and aim for 31+ out of 35 to claim the Gold Medal!",
+                goldenRule: "Stay calm, spot the pattern, and aim for 18+ out of 20 to claim the Gold Medal!",
                 visualSteps: [{label:"Problem",val:"100 − 45",desc:"Use the 9-and-10 bond"},{label:"From 9",val:"9 − 4 = 5",desc:"Tens digit"},{label:"From 10",val:"10 − 5 = 5",desc:"100 − 45 is 55, so 55!"}],
                 examples: [{q:"100 − 45",steps:["55"],ans:"55"},{q:"8 × 4",steps:["Double 8 twice → 32"],ans:"32"},{q:"36 + 9",steps:["36 + 10 − 1 = 45"],ans:"45"}],
                 warmup: {q:"25 + 26 = ?",ans:51,hint:"Double 25 is 50, plus 1 is 51!"},
@@ -5393,7 +5496,7 @@
             },
             {
                 title: "Advanced Speed Championship",
-                subtitle: "Final 35-question sprint across all Advanced skills",
+                subtitle: "Final 20-question sprint across all Advanced skills",
                 hookTitle: "Unleash Full Vedic & Algebraic Grandmaster Speed!",
                 concept: "Today's Boss Sprint combines Vedic Base-100 multiplication, Difference of Squares, Linear & Simultaneous Equations, Indices, Ratios, and Olympiad Shortcuts!",
                 goldenRule: "Spot the algebraic or Vedic identity first—never brute-force!",
@@ -5806,6 +5909,21 @@
             amountLabel: '₹99',
             qrImage: 'assets/razorpay-upi-qr.jpg'
         };
+
+        /** Daily sprint length and medal cutoffs (scaled from the old 35-question day). */
+        const SPRINT_QUESTIONS = 20;
+        const MEDAL_GOLD_MIN = 18;      // 90% — was 31/35 (~89%)
+        const MEDAL_SILVER_MIN = 15;    // 75% — was 26/35 (~74%)
+        const MEDAL_GOLD_MAX_SEC = 120; // 6s per question — was 210s for 35
+        const PREVIOUS_SPRINT_QUESTIONS = 35;
+
+        function storedSprintScore(score) {
+            const n = Number(score) || 0;
+            if (n > SPRINT_QUESTIONS) {
+                return Math.min(SPRINT_QUESTIONS, Math.round(n * SPRINT_QUESTIONS / PREVIOUS_SPRINT_QUESTIONS));
+            }
+            return n;
+        }
 
         /**
          * MAIN APPLICATION STATE & CONTROLLER
@@ -6222,7 +6340,7 @@
                 const title = document.getElementById('moduleTitle');
                 if (title) title.classList.toggle('hidden', !!isSprint);
                 if (dayLabel) {
-                    dayLabel.textContent = 'Day ' + (this.currentDay || 1) + ' · 35 questions';
+                    dayLabel.textContent = 'Day ' + (this.currentDay || 1) + ' · ' + SPRINT_QUESTIONS + ' questions';
                 }
             },
 
@@ -7001,10 +7119,20 @@
                 return 60;
             },
 
+            markDayStarted(courseId, day) {
+                if (this._tryDayMode || !courseId) return;
+                if (!this.state.progress[courseId]) this.state.progress[courseId] = {};
+                const prev = this.state.progress[courseId][day] || {};
+                if (prev.completed || prev.started) return;
+                this.state.progress[courseId][day] = Object.assign({}, prev, { started: true, completed: false });
+                this.saveState();
+            },
+
             syncRoadmapToContinueDay(courseId) {
                 const day = this.getContinueDay(courseId || this.state.activeCourse);
                 this.currentDay = day;
                 this.topicPage = Math.floor((day - 1) / 6);
+                this._scrollRoadmapToContinue = true;
                 return day;
             },
 
@@ -8195,7 +8323,10 @@
                         this.ensurePaid(this.state.activeCourse, () => this.showCoursePage());
                         return;
                     }
-                    this.syncRoadmapToContinueDay(this.state.activeCourse);
+                    if (!this._topicPageReady) {
+                        this.syncRoadmapToContinueDay(this.state.activeCourse);
+                        this._topicPageReady = true;
+                    }
                     this.hideAllPages();
                     document.getElementById('coursePageView').classList.remove('hidden');
                     this.setActiveTopNav('course');
@@ -8920,7 +9051,7 @@
                         ? `<ul class="mt-2 space-y-1.5">${improvements.map(item =>
                             `<li class="text-sm text-slate-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 flex items-start justify-between gap-2">
                                 <span><span class="font-bold">Day ${item.day}:</span> ${this.escapeHtml(item.title)}</span>
-                                <span class="shrink-0 text-xs font-extrabold text-amber-800">🥉 Bronze${item.score ? ' · ' + item.score + '/35' : ''}</span>
+                                <span class="shrink-0 text-xs font-extrabold text-amber-800">🥉 Bronze${item.score ? ' · ' + storedSprintScore(item.score) + '/' + SPRINT_QUESTIONS : ''}</span>
                             </li>`
                         ).join('')}</ul>`
                         : `<p class="text-sm font-semibold text-emerald-700 mt-2">${stats.completed ? 'No bronze-or-lower medals — keep aiming for silver and gold.' : 'No completed days yet in this course.'}</p>`;
@@ -9011,7 +9142,9 @@
                 const isBoss = (d % 30 === 0 || d % 10 === 0);
                 const isContinue = d === continueDay;
 
-                let medalBadgeHtml = `<span class="roadmap-medal-pill roadmap-medal-pill--none text-[11px] font-bold px-2 py-0.5 rounded-lg">No Medal</span>`;
+                const dayStatus = isDone ? 'done' : (p && p.started ? 'progress' : 'todo');
+                const statusLabel = dayStatus === 'done' ? 'Completed' : (dayStatus === 'progress' ? 'In progress' : 'Not started');
+                let medalBadgeHtml = '';
                 if (isDone) {
                     if (p.medal === 'gold') {
                         medalBadgeHtml = `<span class="roadmap-medal-pill medal-gold text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg flex items-center gap-1">🥇 GOLD</span>`;
@@ -9020,13 +9153,11 @@
                     } else {
                         medalBadgeHtml = `<span class="roadmap-medal-pill medal-bronze text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg flex items-center gap-1">🥉 BRONZE</span>`;
                     }
-                } else if (isContinue) {
-                    medalBadgeHtml = `<span class="roadmap-medal-pill roadmap-medal-pill--continue text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg">CONTINUE</span>`;
                 }
 
-                const borderCls = isContinue
-                    ? 'border-amber-500 ring-4 ring-amber-400/30'
-                    : (isDone ? 'border-emerald-400' : isBoss ? 'border-amber-400' : 'border-sky-300/80');
+                const borderCls = isContinue && !isDone
+                    ? 'ring-2 ring-amber-400/50'
+                    : '';
                 const dayPillCls = isContinue
                     ? 'roadmap-day-pill roadmap-day-pill--next'
                     : isBoss
@@ -9034,14 +9165,15 @@
                         : 'roadmap-day-pill';
 
                 return `
-                    <div onclick="app.openDay(${d})" class="roadmap-day-card group liquid-glass-tile rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 lg:p-6 border-2 ${borderCls} cursor-pointer flex flex-col justify-between min-h-0 overflow-hidden" data-day="${d}">
+                    <div onclick="app.openDay(${d})" class="roadmap-day-card roadmap-day-card--${dayStatus} group liquid-glass-tile rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 lg:p-6 border-2 ${borderCls} cursor-pointer flex flex-col justify-between min-h-0 overflow-hidden" data-day="${d}" data-status="${dayStatus}">
                         <div class="min-h-0">
                             <div class="flex items-center justify-between gap-2 mb-1.5 sm:mb-3">
                                 <span class="roadmap-day-pill font-heading font-bold text-[11px] sm:text-sm px-2.5 sm:px-3 py-1 rounded-lg sm:rounded-xl shrink-0 border ${dayPillCls}">
-                                    ${isBoss ? '<i class="fa-solid fa-crown mr-1"></i>' : ''}${isContinue ? 'NEXT · ' : ''}DAY ${d}
+                                    ${isBoss ? '<i class="fa-solid fa-crown mr-1"></i>' : ''}${isContinue && !isDone ? 'NEXT · ' : ''}DAY ${d}
                                 </span>
-                                ${medalBadgeHtml}
+                                <span class="roadmap-status roadmap-status--${dayStatus}">${statusLabel}</span>
                             </div>
+                            ${medalBadgeHtml ? `<div class="mb-2">${medalBadgeHtml}</div>` : ''}
                             <h4 class="roadmap-day-title font-heading font-bold text-base sm:text-xl lg:text-2xl text-slate-900 group-hover:text-indigo-600 transition leading-snug mb-1 line-clamp-2">
                                 ${dayObj.title}
                             </h4>
@@ -9052,11 +9184,11 @@
 
                         <div class="mt-auto pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] sm:text-sm shrink-0">
                             ${isDone
-                                ? `<span class="text-emerald-700 font-bold"><i class="fa-solid fa-check-circle mr-1"></i>${p.bestScore}/35</span>`
-                                : `<span class="text-slate-500 font-semibold">35 Questions</span>`
+                                ? `<span class="text-emerald-700 font-bold"><i class="fa-solid fa-check-circle mr-1"></i>${storedSprintScore(p.bestScore)}/${SPRINT_QUESTIONS}</span>`
+                                : `<span class="text-slate-500 font-semibold">${SPRINT_QUESTIONS} Questions</span>`
                             }
-                            <span class="font-heading font-bold ${isContinue ? 'text-amber-700' : 'text-indigo-600'} group-hover:translate-x-1 transition-transform">
-                                ${isContinue ? 'Continue →' : 'Start →'}
+                            <span class="font-heading font-bold ${dayStatus === 'progress' || isContinue ? 'text-amber-700' : 'text-indigo-600'} group-hover:translate-x-1 transition-transform">
+                                ${isDone ? 'Open →' : (dayStatus === 'progress' || isContinue ? 'Continue →' : 'Start →')}
                             </span>
                         </div>
                     </div>
@@ -9114,13 +9246,17 @@
                     }
                 }
 
+                const keepScroll = container.scrollTop;
                 container.innerHTML = daysHtml;
                 this.renderCourseQuickGames();
-                if (phoneBrowser && continueDay) {
+                if (phoneBrowser && continueDay && this._scrollRoadmapToContinue) {
                     const nextCard = container.querySelector(`[data-day="${continueDay}"]`);
+                    this._scrollRoadmapToContinue = false;
                     if (nextCard) {
                         requestAnimationFrame(() => nextCard.scrollIntoView({ block: 'center', behavior: 'auto' }));
                     }
+                } else if (phoneBrowser) {
+                    container.scrollTop = keepScroll;
                 }
             },
 
@@ -9130,7 +9266,7 @@
             },
 
             // =========================================================================
-            // DAY MODULE VIEW (LESSON + 50 QUESTIONS)
+            // DAY MODULE VIEW (LESSON + 20 QUESTIONS)
             // =========================================================================
             leaveDayView() {
                 if (this._tryDayMode || !this.isLoggedIn()) {
@@ -9155,7 +9291,9 @@
                 }
                 this.stopTimer();
                 this.currentDay = Math.max(1, Math.min(60, dayNum));
+                this._topicPageReady = true;
                 const cid = this.state.activeCourse;
+                if (!this._tryDayMode) this.markDayStarted(cid, this.currentDay);
                 const courseMeta = COURSE_CATALOG[cid];
                 const dayData = getDayModuleData(cid, this.currentDay);
 
@@ -9171,7 +9309,7 @@
                     document.getElementById('moduleMedalStatus').textContent = 'Free try · no login needed';
                 } else if (p && p.completed) {
                     const icon = p.medal === 'gold' ? '🥇 GOLD' : p.medal === 'silver' ? '🥈 SILVER' : '🥉 BRONZE';
-                    document.getElementById('moduleMedalStatus').textContent = `${icon} MEDAL (Best: ${p.bestScore}/35 in ${this.formatTime(p.bestTimeSec)})`;
+                    document.getElementById('moduleMedalStatus').textContent = `${icon} MEDAL (Best: ${storedSprintScore(p.bestScore)}/${SPRINT_QUESTIONS} in ${this.formatTime(p.bestTimeSec)})`;
                 } else {
                     document.getElementById('moduleMedalStatus').textContent = 'Medal Not Earned Yet';
                 }
@@ -9600,7 +9738,7 @@
             },
 
             // =========================================================================
-            // 50-QUESTION FLASHCARD SPRINT & MEDAL ENGINE
+            // 20-QUESTION FLASHCARD SPRINT & MEDAL ENGINE
             // =========================================================================
             initFlashcardSession() {
                 if (window.FocusGuard) FocusGuard.onSprintStart(this.state.activeCourse, this.currentDay);
@@ -9608,7 +9746,7 @@
                 const dayData = getDayModuleData(this.state.activeCourse, this.currentDay);
                 this.deck = [];
 
-                for (let i = 1; i <= 35; i++) {
+                for (let i = 1; i <= SPRINT_QUESTIONS; i++) {
                     const card = dayData.generateCard(i);
                     this.deck.push({
                         index: i,
@@ -9662,10 +9800,10 @@
 
                 document.getElementById('fcCurrentIndex').textContent = this.cardIndex + 1;
                 document.getElementById('fcStreakDisplay').textContent = this.streak;
-                document.getElementById('fcScoreDisplay').textContent = `${this.score} / 35`;
-                document.getElementById('fcProgressBar').style.width = `${((this.cardIndex + 1) / 35) * 100}%`;
+                document.getElementById('fcScoreDisplay').textContent = `${this.score} / ${SPRINT_QUESTIONS}`;
+                document.getElementById('fcProgressBar').style.width = `${((this.cardIndex + 1) / SPRINT_QUESTIONS) * 100}%`;
 
-                document.getElementById('fcSkillTag').textContent = `DAY ${this.currentDay} • QUESTION #${this.cardIndex + 1} OF 35`;
+                document.getElementById('fcSkillTag').textContent = `DAY ${this.currentDay} • QUESTION #${this.cardIndex + 1} OF ${SPRINT_QUESTIONS}`;
                 document.getElementById('fcQuestionPrompt').textContent = card.q;
 
                 const hintBox = document.getElementById('fcCardHintBox');
@@ -9814,7 +9952,7 @@
                 this.isTransitioning = false;
                 this.cardIndex++;
 
-                if (this.cardIndex >= 35) {
+                if (this.cardIndex >= SPRINT_QUESTIONS) {
                     this.finishFlashcardSession();
                 } else {
                     this.renderCurrentFlashcard();
@@ -9825,15 +9963,15 @@
                 if (window.FocusGuard) FocusGuard.onSprintComplete();
                 this.stopTimer();
                 const totalTimeSec = Math.max(1, Math.floor((Date.now() - this.startTimeMs) / 1000));
-                const pace = (totalTimeSec / 35).toFixed(1);
+                const pace = (totalTimeSec / SPRINT_QUESTIONS).toFixed(1);
 
-                // Medal Calculation: Gold (score >= 45 and <= 300s), Silver (score >= 38), Bronze (completed sprint)
+                // Gold: ≥18/20 in ≤2:00. Silver: ≥15/20. Bronze: finished the sprint.
                 let medal = 'bronze';
                 let medalPoints = 1;
-                if (this.score >= 31 && totalTimeSec <= 210) {
+                if (this.score >= MEDAL_GOLD_MIN && totalTimeSec <= MEDAL_GOLD_MAX_SEC) {
                     medal = 'gold';
                     medalPoints = 3;
-                } else if (this.score >= 26) {
+                } else if (this.score >= MEDAL_SILVER_MIN) {
                     medal = 'silver';
                     medalPoints = 2;
                 }
@@ -9849,7 +9987,7 @@
                     completed: true,
                     medal: bestMedal,
                     medalPoints: bestPoints,
-                    bestScore: Math.max(this.score, prev.bestScore || 0),
+                    bestScore: Math.max(this.score, storedSprintScore(prev.bestScore || 0)),
                     bestTimeSec: prev.bestTimeSec ? Math.min(totalTimeSec, prev.bestTimeSec) : totalTimeSec
                 };
                 this.saveState();
@@ -9875,9 +10013,9 @@
                 }
 
                 document.getElementById('celBadgeText').textContent = `DAY ${this.currentDay} OF 60 COMPLETE`;
-                document.getElementById('celSubtext').textContent = `You answered ${this.score} out of 35 questions correctly in ${this.formatTime(totalTimeSec)} (${pace}s per question) with a best streak of ${this.bestStreak}!`;
+                document.getElementById('celSubtext').textContent = `You answered ${this.score} out of ${SPRINT_QUESTIONS} questions correctly in ${this.formatTime(totalTimeSec)} (${pace}s per question) with a best streak of ${this.bestStreak}!`;
 
-                document.getElementById('celFinalScore').textContent = `${this.score} / 35`;
+                document.getElementById('celFinalScore').textContent = `${this.score} / ${SPRINT_QUESTIONS}`;
                 document.getElementById('celTotalTime').textContent = this.formatTime(totalTimeSec);
                 document.getElementById('celPacePerCard').textContent = `${pace}s`;
 
@@ -10173,7 +10311,7 @@
                         const roll = d % 10;
                         const medal = roll <= 6 ? 'gold' : (roll <= 8 ? 'silver' : 'bronze');
                         const medalPoints = medal === 'gold' ? 3 : (medal === 'silver' ? 2 : 1);
-                        const bestScore = medal === 'gold' ? randInt(32, 35) : (medal === 'silver' ? randInt(27, 30) : randInt(22, 25));
+                        const bestScore = medal === 'gold' ? randInt(MEDAL_GOLD_MIN, SPRINT_QUESTIONS) : (medal === 'silver' ? randInt(MEDAL_SILVER_MIN, MEDAL_GOLD_MIN - 1) : randInt(10, MEDAL_SILVER_MIN - 1));
                         this.state.progress[cid][d] = {
                             completed: true,
                             medal: medal,
