@@ -3933,6 +3933,14 @@
             font-size: 0.75rem;
             font-weight: 650;
             line-height: 1.3;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+        .plan-day-tradition {
+            font-size: 0.72rem;
+            font-weight: 800;
+            line-height: 1.25;
         }
         .plan-level-card h3 {
             margin: 0.15rem 0 0.35rem;
@@ -4196,10 +4204,6 @@
                         <button type="button" id="navMenuFocusBtn" onclick="app.navMenuAction('focus')" class="hidden w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-sm font-bold text-slate-800 flex items-center gap-2">
                             <i class="fa-solid fa-eye text-emerald-700 w-4 text-center"></i>
                             <span id="navMenuFocusLabel">Focus Mode Off</span>
-                        </button>
-                        <button type="button" onclick="app.navMenuAction('quickGames')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-sm font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-gamepad text-emerald-600 w-4 text-center"></i>
-                            <span>Quick Maths Games</span>
                         </button>
                         <button type="button" onclick="app.navMenuAction('wordle')" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-violet-50 text-sm font-bold text-slate-800 flex items-center gap-2">
                             <i class="fa-solid fa-font text-violet-600 w-4 text-center"></i>
@@ -7188,7 +7192,14 @@
             const within = day - (level - 1) * 14;
             const preview = level === 1 ? 'novice' : (level === 2 ? 'turbo' : 'grandmaster');
             const data = fusionLevelPreview(preview, within);
-            return Object.assign({}, data, { day: day, month: level, courseId: 'fusion', vedicSutra: FUSION_VEDIC_SUTRAS[day] || '' });
+            return Object.assign({}, data, { day: day, month: level, courseId: 'fusion', vedicSutra: fusionDayMethodHighlight(day) });
+        }
+
+        function fusionDayMethodHighlight(dayNum) {
+            return FUSION_VEDIC_SUTRAS[dayNum]
+                || FUSION_TRACHTENBERG_TAGS[dayNum]
+                || FUSION_SOROBAN_TAGS[dayNum]
+                || '';
         }
 
         const FUSION_VEDIC_SUTRAS = {
@@ -7208,6 +7219,27 @@
             37: 'Nikhilam Navatashcaramam Dashatah',
             39: 'Vilokanam',
             40: 'Urdhva-Tiryagbhyam'
+        };
+
+        const FUSION_SOROBAN_TAGS = {
+            1: 'Japanese Soroban',
+            2: 'Japanese Soroban',
+            3: 'Japanese Soroban',
+            7: 'Japanese Soroban',
+            15: 'Japanese Soroban',
+            16: 'Japanese Soroban',
+            17: 'Japanese Soroban',
+            20: 'Japanese Soroban'
+        };
+
+        const FUSION_TRACHTENBERG_TAGS = {
+            9: 'The Trachtenberg System',
+            18: 'The Trachtenberg System',
+            21: 'The Trachtenberg System',
+            22: 'The Trachtenberg System',
+            23: 'The Trachtenberg System',
+            29: 'The Trachtenberg System',
+            30: 'The Trachtenberg System'
         };
 
         // 14 key modules from Levels 1–3. Algebra lessons are left out.
@@ -8723,7 +8755,6 @@
             },
 
             paintQuickGamesButton() {
-                // Quick Maths Games opens only from the top-right menu.
             },
 
             updateNavMenuCertDate() {
@@ -10260,11 +10291,17 @@
                         { pill: 'plan-pill-navy', badge: 'Week 2 • Days 8–14', from: 8, to: 14 }
                     ];
                     const levelName = preview === 'turbo' ? 'Turbo' : (preview === 'grandmaster' ? 'Grandmaster' : 'Novice');
+                    const levelStep = preview === 'turbo' ? 2 : (preview === 'grandmaster' ? 3 : 1);
                     box.innerHTML = '<p class="fusion-level-now">Showing Level ' + (preview === 'turbo' ? '2' : preview === 'grandmaster' ? '3' : '1') + ' · ' + levelName + '</p><div class="plan-board plan-board-weeks">' + weeks.map(week => {
                         let rows = '';
                         for (let dayNum = week.from; dayNum <= week.to; dayNum++) {
                             const day = fusionLevelPreview(preview, dayNum);
-                            rows += '<li class="plan-day"><span class="plan-day-pill">Day ' + dayNum + '</span><span class="plan-day-copy"><span class="plan-day-title">' + this.escapeHtml(day.title) + '</span><span class="plan-day-meaning">' + this.escapeHtml(day.planLine || '') + '</span></span></li>';
+                            const fusionCertDay = (levelStep - 1) * 14 + dayNum;
+                            const methodTag = fusionDayMethodHighlight(fusionCertDay);
+                            let meaningHtml = '';
+                            if (methodTag) meaningHtml += '<span class="plan-day-tradition sanskrit-name">' + this.escapeHtml(methodTag) + '</span>';
+                            if (day.planLine) meaningHtml += '<span>' + this.escapeHtml(day.planLine) + '</span>';
+                            rows += '<li class="plan-day"><span class="plan-day-pill">Day ' + dayNum + '</span><span class="plan-day-copy"><span class="plan-day-title">' + this.escapeHtml(day.title) + '</span><span class="plan-day-meaning">' + meaningHtml + '</span></span></li>';
                         }
                         return '<article class="plan-card"><span class="plan-pill ' + week.pill + '">' + this.escapeHtml(week.badge) + '</span><ul class="plan-days">' + rows + '</ul></article>';
                     }).join('') + '</div>';
