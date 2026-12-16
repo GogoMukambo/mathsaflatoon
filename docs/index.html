@@ -2849,11 +2849,11 @@
             color: #1c1917;
             -webkit-text-fill-color: #1c1917;
         }
-        .roadmap-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-left: auto;
+        #coursePageView.is-all-days #roadmapMainHeading,
+        #coursePageView.is-all-days .course-days-prev,
+        #coursePageView.is-all-days .course-days-next,
+        #coursePageView.is-all-days .course-page-pager-mobile {
+            display: none !important;
         }
         .roadmap-status {
             display: inline-flex;
@@ -2975,7 +2975,7 @@
         }
 
         .home-hero-title-choice {
-            font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+            font-size: clamp(1.35rem, 2.85vw, 2.35rem);
             letter-spacing: -0.035em;
             line-height: 1.15;
             max-width: 46rem;
@@ -3259,7 +3259,8 @@
         }
         .course-offer--plan {
             width: min(980px, 100%);
-            margin: 1rem auto 0;
+            margin: 0.9rem auto 0.35rem;
+            text-align: left;
         }
         .course-offer.hidden { display: none; }
         .home-track-price + .home-track-go {
@@ -3756,17 +3757,111 @@
             color: #fff;
             border-color: transparent;
         }
-        .fusion-level-picker button.course-practice-btn {
+        html body #coursePageView #fusionCourseLevels button[data-level="1"] {
+            background: #ccfbf1 !important;
+            border-color: #2dd4bf !important;
+            color: #115e59 !important;
+            -webkit-text-fill-color: #115e59 !important;
+        }
+        html body #coursePageView #fusionCourseLevels button[data-level="1"].is-on {
+            background: #0d9488 !important;
+            border-color: #0f766e !important;
+            color: #fff !important;
+            -webkit-text-fill-color: #fff !important;
+            box-shadow: 0 6px 14px rgba(13, 148, 136, 0.35);
+        }
+        html body #coursePageView #fusionCourseLevels button[data-level="2"] {
+            background: #ffedd5 !important;
+            border-color: #fb923c !important;
+            color: #9a3412 !important;
+            -webkit-text-fill-color: #9a3412 !important;
+        }
+        html body #coursePageView #fusionCourseLevels button[data-level="2"].is-on {
+            background: #ea580c !important;
+            border-color: #c2410c !important;
+            color: #fff !important;
+            -webkit-text-fill-color: #fff !important;
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.35);
+        }
+        html body #coursePageView #fusionCourseLevels button[data-level="3"] {
+            background: #ede9fe !important;
+            border-color: #a78bfa !important;
+            color: #5b21b6 !important;
+            -webkit-text-fill-color: #5b21b6 !important;
+        }
+        html body #coursePageView #fusionCourseLevels button[data-level="3"].is-on {
+            background: #7c3aed !important;
+            border-color: #6d28d9 !important;
+            color: #fff !important;
+            -webkit-text-fill-color: #fff !important;
+            box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35);
+        }
+        #grandmasterMarathonBtn {
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            border-radius: 999px;
+            padding: 0.48rem 0.95rem;
             background: #111a2e;
-            color: #fde047;
-            border-color: rgba(255, 255, 255, 0.85);
+            color: #fde047 !important;
+            -webkit-text-fill-color: #fde047 !important;
+            font-weight: 800;
+            font-size: 0.92rem;
             box-shadow: 0 6px 16px rgba(10, 16, 30, 0.25);
         }
-        .fusion-level-picker button.course-practice-btn:hover {
-            background: #1f2d4d;
+        #grandmasterMarathonBtn.hidden { display: none; }
+        #grandmasterMarathonBtn:hover { background: #1f2d4d; }
+        #coursePageView .course-page-topline #courseEnrolBtn:not(.hidden) {
+            margin-left: auto;
+        }
+        #coursePageView .course-page-topline #courseEnrolBtn.hidden + #grandmasterMarathonBtn:not(.hidden) {
+            margin-left: auto;
+        }
+        #coursePageView.is-all-days #fusionCourseLevels {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            justify-content: stretch;
+        }
+        @media (min-width: 640px) {
+            #coursePageView.is-all-days #fusionCourseLevels { gap: 1rem; }
+        }
+        @media (min-width: 1024px) {
+            #coursePageView.is-all-days #fusionCourseLevels { gap: 1.25rem; }
+        }
+        #coursePageView.is-all-days #fusionCourseLevels button {
+            width: 100%;
+            text-align: center;
+        }
+        .fusion-level-select select {
+            appearance: none;
+            border: 2px solid rgba(15, 23, 42, 0.12);
+            background-color: #fff;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%230A2540' d='M1.2 1.4 6 6.2 10.8 1.4'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.85rem center;
+            color: #0A2540;
+            border-radius: 999px;
+            padding: 0.48rem 2.2rem 0.48rem 0.95rem;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+        #coursePageView.is-all-days #roadmapContainer {
+            align-content: start;
+            grid-auto-rows: max-content;
+            overflow-y: auto;
+            padding-right: 0;
+        }
+        #coursePageView.is-all-days #roadmapContainer > .roadmap-day-card {
+            min-height: 11.5rem;
+            height: auto !important;
+            max-height: none !important;
         }
         .plan-board {
             display: grid;
@@ -4144,7 +4239,7 @@
                 <div class="home-hero space-y-4 text-center">
                     <p class="home-kicker" id="homeProgramPill" hidden>Mental Mathematics</p>
                     <div class="home-choice-head">
-                        <h1 class="home-hero-title home-hero-title-choice">Vedic, Trachtenberg &amp; modern tricks,<br>combined into one <span class="aflatoon-magic">Aflatoon</span> course</h1>
+                        <h1 class="home-hero-title home-hero-title-choice">Vedic Mathematics, Japanese Soroban, The Trachtenberg System (Switzerland)<br>combined into one <span class="aflatoon-magic">Aflatoon</span> course</h1>
                         <p class="home-choice-lead">Join the journey to become a grandmaster in mental mathematics, with unlimited practice questions.</p>
                     </div>
                     <div class="home-course-picks">
@@ -4192,6 +4287,10 @@
             <div class="vedic-pricing-head">
                 <h2 id="vedicScheduleTitle">Week-by-week plan</h2>
                 <p id="vedicScheduleLead">Review each week, then continue to payment.</p>
+                <div id="fusionPlanOffer" class="course-offer course-offer--plan hidden">
+                    <span class="course-offer-item"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> One enrolment unlocks all 3 levels: Novice, Turbo &amp; Grandmaster (42 days)</span>
+                    <span class="course-offer-item"><i class="fa-solid fa-infinity" aria-hidden="true"></i> Unlimited practice questions, freshly generated every time</span>
+                </div>
                 <div id="fusionLevelPicker" class="fusion-level-picker hidden">
                     <button type="button" data-level="novice" onclick="app.setFusion14Level('novice')">Level 1 · Novice</button>
                     <button type="button" data-level="turbo" onclick="app.setFusion14Level('turbo')">Level 2 · Turbo</button>
@@ -4199,10 +4298,6 @@
                 </div>
             </div>
             <div id="vedicScheduleWeeks"></div>
-            <div id="fusionPlanOffer" class="course-offer course-offer--plan hidden">
-                <span class="course-offer-item"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> One enrolment unlocks all 3 levels: Novice, Turbo &amp; Grandmaster (42 days)</span>
-                <span class="course-offer-item"><i class="fa-solid fa-infinity" aria-hidden="true"></i> Unlimited practice questions, freshly generated every time</span>
-            </div>
             <div class="vedic-schedule-pay">
                 <button type="button" id="vedicSchedulePayBtn" class="vedic-cta vedic-cta-solid" onclick="app.payVedicFromSchedule()">Continue to payment</button>
             </div>
@@ -4263,20 +4358,15 @@
                         </button>
                     </div>
                     <h3 id="roadmapMainHeading" class="page-header-title font-heading text-xl sm:text-2xl font-bold text-white">Foundation Course - Days 1 to 6</h3>
-                    <div class="roadmap-legend" aria-label="Day status">
-                        <span class="roadmap-status roadmap-status--todo">Not started</span>
-                        <span class="roadmap-status roadmap-status--progress">In progress</span>
-                        <span class="roadmap-status roadmap-status--done">Completed</span>
-                    </div>
                     <button type="button" id="courseEnrolBtn" class="course-enrol-btn hidden" onclick="app.enrolActiveCourse()">Enrol</button>
+                    <button type="button" id="grandmasterMarathonBtn" class="course-practice-btn hidden" onclick="app.startPracticeSprint()" title="30 mixed questions from every module">
+                        <i class="fa-solid fa-bolt" aria-hidden="true"></i> Grandmaster Marathon
+                    </button>
                 </div>
                 <div id="fusionCourseLevels" class="fusion-level-picker hidden">
-                    <button type="button" data-level="1" onclick="app.showFusionCourseLevel(1)">Level 1 · Novice</button>
-                    <button type="button" data-level="2" onclick="app.showFusionCourseLevel(2)">Level 2 · Turbo</button>
-                    <button type="button" data-level="3" onclick="app.showFusionCourseLevel(3)">Level 3 · Grandmaster</button>
-                    <button type="button" class="course-practice-btn" onclick="app.startPracticeSprint()" title="30 mixed questions from every module">
-                        <i class="fa-solid fa-bolt" aria-hidden="true"></i> Practice
-                    </button>
+                    <button type="button" data-level="1" onclick="app.showFusionCourseLevel(1)">Novice</button>
+                    <button type="button" data-level="2" onclick="app.showFusionCourseLevel(2)">Turbo</button>
+                    <button type="button" data-level="3" onclick="app.showFusionCourseLevel(3)">Grandmaster</button>
                 </div>
 
                 <!-- Day browser: side arrows on desktop, top pager on phone -->
@@ -7941,6 +8031,32 @@
                     && this.deck && this.deck.length && this.cardIndex < this.sprintLength());
             },
 
+            confirmMarathonStart(onYes) {
+                let modal = document.getElementById('marathonStartConfirm');
+                if (!modal) {
+                    modal = document.createElement('div');
+                    modal.id = 'marathonStartConfirm';
+                    modal.className = 'sprint-quit-confirm';
+                    modal.setAttribute('role', 'dialog');
+                    modal.setAttribute('aria-modal', 'true');
+                    modal.setAttribute('aria-labelledby', 'marathonStartTitle');
+                    modal.innerHTML = '<div class="sprint-quit-card">'
+                        + '<h3 id="marathonStartTitle">Grandmaster Marathon</h3>'
+                        + '<p>This is a <strong>30-question sprint</strong> testing your knowledge across <strong>all levels</strong> — Novice, Turbo, and Grandmaster. Questions are freshly generated and won\'t repeat your last run. Are you ready?</p>'
+                        + '<div class="sprint-quit-actions">'
+                        + '<button type="button" class="sprint-quit-no">Not yet</button>'
+                        + '<button type="button" class="sprint-quit-yes">Yes, start sprint</button>'
+                        + '</div></div>';
+                    document.body.appendChild(modal);
+                }
+                const close = () => modal.classList.add('hidden');
+                modal.querySelector('.sprint-quit-no').onclick = close;
+                modal.onclick = (e) => { if (e.target === modal) close(); };
+                modal.querySelector('.sprint-quit-yes').onclick = () => { close(); onYes(); };
+                modal.classList.remove('hidden');
+                modal.querySelector('.sprint-quit-yes').focus();
+            },
+
             confirmQuitSprint(onYes) {
                 let modal = document.getElementById('sprintQuitConfirm');
                 if (!modal) {
@@ -8403,6 +8519,14 @@
                 document.addEventListener('keydown', (e) => {
                     const pinModal = document.getElementById('focusPinModal');
                     if (pinModal && !pinModal.classList.contains('hidden')) return;
+                    const marathonModal = document.getElementById('marathonStartConfirm');
+                    if (marathonModal && !marathonModal.classList.contains('hidden')) {
+                        if (e.key === 'Escape') {
+                            e.preventDefault();
+                            marathonModal.classList.add('hidden');
+                        }
+                        return;
+                    }
                     const quitModal = document.getElementById('sprintQuitConfirm');
                     if (quitModal && !quitModal.classList.contains('hidden')) {
                         if (e.key === 'Escape') {
@@ -8770,7 +8894,7 @@
                 const cid = courseId || this.state.activeCourse;
                 if (cid === 'fusion') {
                     this._fusionRoadLevel = Math.max(1, Math.min(3, Math.ceil(day / 14)));
-                    this.topicPage = Math.floor(((day - 1) % 14) / 7);
+                    this.topicPage = 0;
                 } else if (cid === 'vedic') {
                     this._vedicRoadLevel = day <= 6 ? 1 : (day <= 12 ? 2 : 3);
                     this.topicPage = 0;
@@ -9946,6 +10070,25 @@
                 this.renderRoadmap();
             },
 
+            alignFusionLevelButtons() {
+                const box = document.getElementById('fusionCourseLevels');
+                const grid = document.getElementById('roadmapContainer');
+                if (!box || !grid) return;
+                if (this.state.activeCourse !== 'fusion' || box.classList.contains('hidden')) {
+                    box.style.width = '';
+                    box.style.marginLeft = '';
+                    box.style.marginRight = '';
+                    return;
+                }
+                box.style.marginLeft = '0';
+                box.style.marginRight = '0';
+                box.style.width = grid.clientWidth + 'px';
+                if (!this._fusionLevelAlignBound) {
+                    this._fusionLevelAlignBound = true;
+                    window.addEventListener('resize', () => this.alignFusionLevelButtons());
+                }
+            },
+
             paintFusionCourseLevels(level) {
                 const box = document.getElementById('fusionCourseLevels');
                 if (!box) return;
@@ -9953,8 +10096,10 @@
                 box.classList.toggle('hidden', !show);
                 const names = this.state.activeCourse === 'vedic'
                     ? ['5 Core Sutras', '6 Intermediate Sutras', '5 Advanced Sutras']
-                    : ['Level 1 · Novice', 'Level 2 · Turbo', 'Level 3 · Grandmaster'];
-                box.querySelectorAll('button').forEach(btn => {
+                    : ['Novice', 'Turbo', 'Grandmaster'];
+                const marathon = document.getElementById('grandmasterMarathonBtn');
+                if (marathon) marathon.classList.toggle('hidden', this.state.activeCourse !== 'fusion');
+                box.querySelectorAll('button[data-level]').forEach(btn => {
                     const step = Number(btn.getAttribute('data-level'));
                     if (names[step - 1]) btn.textContent = names[step - 1];
                     btn.classList.toggle('is-on', show && step === level);
@@ -11011,7 +11156,7 @@
 
             changeTopicPage(delta) {
                 const inFusionLevel = this.state.activeCourse === 'fusion';
-                const lastPage = this.state.activeCourse === 'vedic' ? 0 : (inFusionLevel ? 1 : Math.max(0, Math.ceil(courseDayCount(this.state.activeCourse) / 6) - 1));
+                const lastPage = this.state.activeCourse === 'vedic' || inFusionLevel ? 0 : Math.max(0, Math.ceil(courseDayCount(this.state.activeCourse) / 6) - 1);
                 const next = this.topicPage + delta;
                 if (next < 0 || next > lastPage) return;
                 const container = document.getElementById('roadmapContainer');
@@ -11121,10 +11266,10 @@
                 const totalDays = courseDayCount(cid);
                 const fusionLevel = cid === 'fusion' ? Math.max(1, Math.min(3, this._fusionRoadLevel || 1)) : 0;
                 const vedicBounds = cid === 'vedic' ? vedicLevelBounds(this._vedicRoadLevel || 1) : null;
-                const lastPage = vedicBounds ? 0 : (fusionLevel ? 1 : Math.max(0, Math.ceil(totalDays / 6) - 1));
+                const lastPage = vedicBounds || fusionLevel ? 0 : Math.max(0, Math.ceil(totalDays / 6) - 1);
                 const page = Math.max(0, Math.min(lastPage, this.topicPage || 0));
-                const startDay = vedicBounds ? vedicBounds.from : (fusionLevel ? ((fusionLevel - 1) * 14 + page * 7 + 1) : (page * 6 + 1));
-                const endDay = vedicBounds ? vedicBounds.to : (fusionLevel ? startDay + 6 : Math.min(totalDays, startDay + 5));
+                const startDay = vedicBounds ? vedicBounds.from : (fusionLevel ? ((fusionLevel - 1) * 14 + 1) : (page * 6 + 1));
+                const endDay = vedicBounds ? vedicBounds.to : (fusionLevel ? fusionLevel * 14 : Math.min(totalDays, startDay + 5));
                 const phoneBrowser = this.isPhoneBrowser();
 
                 const heading = document.getElementById('roadmapMainHeading');
@@ -11140,14 +11285,16 @@
                 const levelNow = vedicBounds ? vedicBounds.level : fusionLevel;
                 const levelName = vedicBounds ? vedicBounds.name : (fusionLevel === 1 ? 'Novice' : fusionLevel === 2 ? 'Turbo' : fusionLevel === 3 ? 'Grandmaster' : '');
                 if (heading) {
-                    heading.textContent = (cid === 'fusion' || cid === 'vedic')
-                        ? (cid === 'fusion' && !phoneBrowser
-                            ? `Level ${levelNow} · ${levelName} · Week ${page + 1}`
-                            : `Level ${levelNow} · ${levelName}`)
-                        : phoneBrowser
-                        ? `${courseMeta.name} · ${lastPage + 1} ${lastPage === 0 ? 'week' : 'weeks'}`
-                        : `${courseMeta.name} - Days ${startDay} to ${endDay}`;
+                    heading.classList.toggle('hidden', cid === 'fusion');
+                    heading.textContent = cid === 'fusion'
+                        ? ''
+                        : (cid === 'vedic'
+                            ? `Level ${levelNow} · ${levelName}`
+                            : phoneBrowser
+                                ? `${courseMeta.name} · ${lastPage + 1} ${lastPage === 0 ? 'week' : 'weeks'}`
+                                : `${courseMeta.name} - Days ${startDay} to ${endDay}`);
                 }
+                document.getElementById('coursePageView').classList.toggle('is-all-days', cid === 'fusion');
                 this.paintFusionCourseLevels(levelNow);
                 const backLabel = document.getElementById('courseMapBackLabel');
                 if (backLabel) {
@@ -11160,7 +11307,7 @@
 
                 const continueDay = this.getContinueDay(cid);
                 let daysHtml = '';
-                if (phoneBrowser && cid !== 'vedic') {
+                if (phoneBrowser && cid !== 'vedic' && !fusionLevel) {
                     for (let week = 0; week <= lastPage; week++) {
                         const span = fusionLevel ? 7 : 6;
                         const wStart = (fusionLevel ? (fusionLevel - 1) * 14 : 0) + week * span + 1;
@@ -11191,6 +11338,7 @@
                         : 'Enrol · ' + String(course.priceLabel || '').replace('/-', '');
                 }
                 this.renderCourseQuickGames();
+                this.alignFusionLevelButtons();
                 if (phoneBrowser && continueDay && this._scrollRoadmapToContinue) {
                     const nextCard = container.querySelector(`[data-day="${continueDay}"]`);
                     this._scrollRoadmapToContinue = false;
@@ -11703,7 +11851,9 @@
             startPracticeSprint() {
                 const cid = this.state.activeCourse;
                 if (cid !== 'fusion' && cid !== 'vedic') return;
-                this.openDay(this.getContinueDay(cid), 'practice', true);
+                this.confirmMarathonStart(() => {
+                    this.openDay(this.getContinueDay(cid), 'practice', true);
+                });
             },
 
             practiceSeenKey(cid) {
@@ -13428,13 +13578,6 @@
             font-size: 0.98rem !important;
             line-height: 1.25;
         }
-        html[data-platform="phone"]:not([data-app="android"]) #coursePageView .roadmap-legend {
-            order: 3;
-            flex: 1 1 100%;
-            margin-left: 0;
-            justify-content: flex-start;
-            gap: 0.28rem;
-        }
         html[data-platform="phone"]:not([data-app="android"]) #coursePageView .roadmap-status {
             font-size: 0.58rem;
             padding: 0.22rem 0.45rem;
@@ -13452,17 +13595,27 @@
             gap: 0.4rem;
             justify-content: center;
         }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #fusionCourseLevels {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            padding: 0;
+        }
         html[data-platform="phone"]:not([data-app="android"]) #coursePageView #fusionCourseLevels button {
-            flex: 1 1 calc(50% - 0.35rem);
+            flex: none;
+            width: 100%;
             min-width: 0;
-            font-size: 0.82rem;
-            padding: 0.42rem 0.65rem;
+            font-size: 0.78rem;
+            padding: 0.42rem 0.35rem;
             text-align: center;
         }
-        html[data-platform="phone"]:not([data-app="android"]) #coursePageView #fusionCourseLevels button.course-practice-btn {
-            flex: 1 1 100%;
-            min-height: 2.65rem;
-            justify-content: center;
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView #grandmasterMarathonBtn {
+            order: 4;
+            margin-left: auto;
+            font-size: 0.72rem;
+            padding: 0.38rem 0.65rem;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView #courseEnrolBtn:not(.hidden) + #grandmasterMarathonBtn {
+            margin-left: 0;
         }
         html[data-platform="phone"]:not([data-app="android"]) #vedicScheduleView:not(.hidden) {
             min-height: 100dvh;
