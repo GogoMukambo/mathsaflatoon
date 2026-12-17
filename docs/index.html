@@ -2975,11 +2975,12 @@
         }
 
         .home-hero-title-choice {
-            font-size: clamp(1.35rem, 2.85vw, 2.35rem);
+            font-size: clamp(1.7rem, 3.6vw, 2.85rem);
             letter-spacing: -0.035em;
             line-height: 1.15;
             max-width: 46rem;
             margin-inline: auto;
+            text-align: center;
         }
         .home-hero-title-choice .aflatoon-magic {
             color: transparent !important;
@@ -3093,12 +3094,28 @@
             border-color: #0062CC;
             box-shadow: 0 14px 28px rgba(0, 122, 255, 0.18);
         }
-        .home-choice-head { display: flex; flex-direction: column; gap: 0.35rem; }
+        .home-choice-head { display: flex; flex-direction: column; gap: 0.35rem; align-items: center; text-align: center; }
         .home-choice-lead {
             margin: 0;
+            max-width: 44rem;
             color: #4b5e73;
-            font-size: 1.05rem;
+            font-size: clamp(1.12rem, 2.1vw, 1.35rem);
             font-weight: 650;
+            text-align: center;
+        }
+        .home-secrets {
+            list-style: none;
+            margin: 0.2rem 0 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            color: #0A2540;
+            font-size: clamp(1.28rem, 2.6vw, 1.7rem);
+            font-weight: 800;
+            line-height: 1.3;
+            text-align: center;
         }
         #homeProgramPill { display: none !important; }
         .home-track-kicker {
@@ -4015,28 +4032,45 @@
             width: min(980px, 100%);
             margin: 0 auto;
         }
-        html:not([data-aflatoon-dark="1"]) .vedic-schedule-pay.fusion-schedule-pay {
+        .vedic-schedule-pay.fusion-schedule-pay {
             display: flex;
-            justify-content: center;
+            flex-direction: column;
+            align-items: center;
             background: none !important;
-            margin-top: 0.75rem;
+            margin-top: 0.85rem;
         }
-        html:not([data-aflatoon-dark="1"]) .vedic-schedule-pay.fusion-schedule-pay .fusion-enroll-cta {
+        .vedic-schedule-pay.fusion-schedule-pay .fusion-enroll-cta {
             width: auto;
-            min-width: 8.5rem;
-            max-width: 14rem;
+            min-width: 0;
+            max-width: none;
             margin: 0;
-            padding: 0.5rem 1.25rem;
-            font-size: 0.86rem;
+            padding: 0.72rem 1.55rem;
+            font-size: 0.98rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
             border-radius: 999px;
-            background: var(--burst-ink, #1d4ed8) !important;
-            border-color: var(--burst-ink, #1d4ed8) !important;
+            background: #14532d !important;
+            border: 1.5px solid #14532d !important;
             color: #fff !important;
-            box-shadow: 0 8px 18px color-mix(in srgb, var(--burst, #f6b400) 35%, transparent);
+            -webkit-text-fill-color: #fff !important;
+            box-shadow: 0 10px 22px rgba(20, 83, 45, 0.28);
         }
-        html:not([data-aflatoon-dark="1"]) .vedic-schedule-pay.fusion-schedule-pay .fusion-enroll-cta:hover {
-            background: color-mix(in srgb, var(--burst-ink, #1d4ed8) 86%, #000) !important;
-            border-color: color-mix(in srgb, var(--burst-ink, #1d4ed8) 86%, #000) !important;
+        .vedic-schedule-pay.fusion-schedule-pay .fusion-enroll-cta:hover {
+            background: #0f3d22 !important;
+            border-color: #0f3d22 !important;
+        }
+        .fusion-enroll-note {
+            margin: 0.55rem 0 0;
+            text-align: center;
+            font-size: 0.86rem;
+            font-weight: 650;
+            letter-spacing: 0.01em;
+            color: #166534;
+        }
+        .fusion-enroll-note.hidden { display: none; }
+        html[data-aflatoon-dark="1"] #vedicScheduleView .fusion-enroll-note {
+            color: #bbf7d0 !important;
+            -webkit-text-fill-color: #bbf7d0 !important;
         }
         #vedicSchedulePayBtn.is-enrolled,
         #vedicSchedulePayBtn.is-enrolled:hover {
@@ -4109,6 +4143,13 @@
         html[data-aflatoon-dark="1"] #vedicScheduleView .vedic-cta-solid,
         html[data-aflatoon-dark="1"] body.theme-liquid #vedicScheduleView .vedic-cta-solid {
             background: #007AFF !important;
+            color: #fff !important;
+            -webkit-text-fill-color: #fff !important;
+        }
+        html[data-aflatoon-dark="1"] #vedicScheduleView .vedic-schedule-pay.fusion-schedule-pay .fusion-enroll-cta,
+        html[data-aflatoon-dark="1"] body.theme-liquid #vedicScheduleView .vedic-schedule-pay.fusion-schedule-pay .fusion-enroll-cta {
+            background: #14532d !important;
+            border-color: #14532d !important;
             color: #fff !important;
             -webkit-text-fill-color: #fff !important;
         }
@@ -4243,14 +4284,18 @@
                 <div class="home-hero space-y-4 text-center">
                     <p class="home-kicker" id="homeProgramPill" hidden>Mental Mathematics</p>
                     <div class="home-choice-head">
-                        <h1 class="home-hero-title home-hero-title-choice">Vedic Mathematics, Japanese Soroban, The Trachtenberg System (Switzerland)<br>combined into one <span class="aflatoon-magic">Aflatoon</span> course</h1>
-                        <p class="home-choice-lead">Join the journey to become a grandmaster in mental mathematics, with unlimited practice questions.</p>
+                        <h1 class="home-hero-title home-hero-title-choice">Become a Mental Maths <span class="aflatoon-magic">Aflatoon</span></h1>
+                        <p class="home-choice-lead">One supercharged course combining the world’s 3 fastest calculation secrets:</p>
+                        <ul class="home-secrets">
+                            <li>• Vedic Mathematics (India)</li>
+                            <li>• Japanese Soroban</li>
+                            <li>• The Trachtenberg System (Switzerland)</li>
+                        </ul>
                     </div>
                     <div class="home-course-picks">
                         <div class="home-course-pick">
                             <button type="button" class="home-course-btn" onclick="app.showFusionChoicePage()">
-                                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-                                Mental Maths Fusion Course
+                                Explore course
                             </button>
                             <div class="home-course-pop">
                                 <div class="home-track" onclick="app.showFusionChoicePage()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();app.showFusionChoicePage();}">
@@ -4262,10 +4307,6 @@
                                         <span class="home-track-point"><span class="home-track-tick">✓</span> Fastest shortcuts for school &amp; competitive exams</span>
                                         <span class="home-track-point"><span class="home-track-tick">✓</span> Curated blend of the best global techniques</span>
                                         <span class="home-track-point"><span class="home-track-tick">✓</span> Fun, practical, and easy to learn immediately</span>
-                                    </span>
-                                    <span class="course-offer">
-                                        <span class="course-offer-item"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> One enrolment unlocks all 3 levels: Novice, Turbo &amp; Grandmaster</span>
-                                        <span class="course-offer-item"><i class="fa-solid fa-infinity" aria-hidden="true"></i> Unlimited practice questions, freshly generated every time</span>
                                     </span>
                                     <span class="home-track-price"><strong data-course-price="fusion">₹49/-</strong> Only</span>
                                     <span class="home-track-go">Explore Course →</span>
@@ -4292,7 +4333,7 @@
                 <h2 id="vedicScheduleTitle">Week-by-week plan</h2>
                 <p id="vedicScheduleLead">Review each week, then continue to payment.</p>
                 <div id="fusionPlanOffer" class="course-offer course-offer--plan hidden">
-                    <span class="course-offer-item"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> One enrolment unlocks all 3 levels: Novice, Turbo &amp; Grandmaster (42 days)</span>
+                    <span class="course-offer-item"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> One enrolment unlocks all 3 levels: Novice, Turbo &amp; Grandmaster</span>
                     <span class="course-offer-item"><i class="fa-solid fa-infinity" aria-hidden="true"></i> Unlimited practice questions, freshly generated every time</span>
                 </div>
                 <div id="fusionLevelPicker" class="fusion-level-picker hidden">
@@ -4304,6 +4345,7 @@
             <div id="vedicScheduleWeeks"></div>
             <div class="vedic-schedule-pay">
                 <button type="button" id="vedicSchedulePayBtn" class="vedic-cta vedic-cta-solid" onclick="app.payVedicFromSchedule()">Continue to payment</button>
+                <p id="vedicSchedulePayNote" class="fusion-enroll-note hidden">No subscription • Pay once, own it</p>
             </div>
         </section>
     </main>
@@ -10231,6 +10273,7 @@
                 const lead = document.getElementById('vedicScheduleLead');
                 const box = document.getElementById('vedicScheduleWeeks');
                 const payBtn = document.getElementById('vedicSchedulePayBtn');
+                const payNote = document.getElementById('vedicSchedulePayNote');
                 const backLabel = document.getElementById('vedicScheduleBackLabel');
                 const journey = courseId === 'fusion' || courseId === 'vedic';
                 if (backLabel) backLabel.textContent = journey ? 'Home' : 'Plans';
@@ -10267,6 +10310,9 @@
                     payBtn.setAttribute('aria-disabled', enrolled ? 'true' : 'false');
                     if (enrolled) {
                         payBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Enrolled';
+                    } else if (courseId === 'fusion') {
+                        const rupees = String((course && course.priceLabel) || '₹49/-').replace('/-', '');
+                        payBtn.textContent = 'Unlock All 3 Levels — ' + rupees + ' →';
                     } else if (journey) {
                         payBtn.textContent = 'Enroll now';
                     } else {
@@ -10274,6 +10320,7 @@
                         payBtn.textContent = 'Continue to payment — ' + rupees;
                     }
                 }
+                if (payNote) payNote.classList.toggle('hidden', courseId !== 'fusion' || !!(payBtn && payBtn.classList.contains('is-enrolled')));
                 if (!box) return;
                 if (courseId === 'vedic') {
                     const bounds = vedicLevelBounds(preview);
