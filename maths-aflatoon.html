@@ -3275,9 +3275,17 @@
             color: #d97706 !important;
         }
         .course-offer--plan {
-            width: min(980px, 100%);
-            margin: 0.9rem auto 0.35rem;
-            text-align: left;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0.45rem auto 0;
+            padding: 0.45rem 0.85rem;
+            text-align: center;
+            align-items: center;
+        }
+        .course-offer--plan .course-offer-item {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
         }
         .course-offer.hidden { display: none; }
         .home-track-price + .home-track-go {
@@ -4308,7 +4316,7 @@
                                         <span class="home-track-point"><span class="home-track-tick">✓</span> Curated blend of the best global techniques</span>
                                         <span class="home-track-point"><span class="home-track-tick">✓</span> Fun, practical, and easy to learn immediately</span>
                                     </span>
-                                    <span class="home-track-price"><strong data-course-price="fusion">₹49/-</strong> Only</span>
+                                    <span class="home-track-price"><strong data-course-price="fusion">₹99/-</strong> Only</span>
                                     <span class="home-track-go">Explore Course →</span>
                                 </div>
                             </div>
@@ -5436,8 +5444,8 @@
                 name: 'Mental Maths Fusion Course',
                 levelBadge: 'Three levels',
                 durationLabel: 'Level 1, Level 2, and Level 3',
-                priceLabel: '₹49/-',
-                amountPaise: 4900,
+                priceLabel: '₹99/-',
+                amountPaise: 9900,
                 dayCount: 42,
                 themeColor: 'emerald',
                 badgeBg: 'bg-emerald-600',
@@ -10311,7 +10319,7 @@
                     if (enrolled) {
                         payBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Enrolled';
                     } else if (courseId === 'fusion') {
-                        const rupees = String((course && course.priceLabel) || '₹49/-').replace('/-', '');
+                        const rupees = String((course && course.priceLabel) || '₹99/-').replace('/-', '');
                         payBtn.textContent = 'Unlock All 3 Levels — ' + rupees + ' →';
                     } else if (journey) {
                         payBtn.textContent = 'Enroll now';
@@ -13284,6 +13292,66 @@
             font-size: clamp(0.82rem, 3.3vw, 1rem) !important;
             line-height: 1.25 !important;
             -webkit-line-clamp: 2;
+        }
+        /* Mobile browser: Fusion chapters are two equal squares per row */
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #fusionCourseLevels {
+            padding: 0 0.7rem !important;
+            box-sizing: border-box;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #roadmapContainer {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            grid-auto-rows: auto !important;
+            align-content: start !important;
+            justify-items: stretch !important;
+            gap: 0.65rem !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 0.15rem 0.7rem 1.25rem !important;
+            box-sizing: border-box;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #roadmapContainer > .roadmap-day-card {
+            aspect-ratio: 1 / 1;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 0.55rem 0.55rem 0.45rem !important;
+            box-sizing: border-box;
+            border-radius: 1rem !important;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #roadmapContainer > .roadmap-day-card > div:first-child > .flex {
+            gap: 0.25rem;
+            margin-bottom: 0.3rem !important;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #roadmapContainer .roadmap-day-pill {
+            font-size: 0.62rem !important;
+            padding: 0.16rem 0.38rem !important;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #roadmapContainer .roadmap-status {
+            font-size: 0.5rem !important;
+            padding: 0.12rem 0.32rem !important;
+            letter-spacing: 0;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #roadmapContainer .roadmap-day-title {
+            font-size: 0.82rem !important;
+            line-height: 1.15 !important;
+            margin-bottom: 0.15rem !important;
+            -webkit-line-clamp: 2;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #roadmapContainer .roadmap-day-hook {
+            font-size: 0.68rem !important;
+            line-height: 1.2 !important;
+            -webkit-line-clamp: 2;
+        }
+        html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #roadmapContainer > .roadmap-day-card > div:last-child {
+            padding-top: 0.28rem !important;
+            font-size: 0.62rem !important;
+            gap: 0.2rem;
         }
         #dayModuleView.is-sprint #moduleTitle {
             display: none !important;
