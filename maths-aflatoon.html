@@ -13509,15 +13509,21 @@
         html[data-platform="phone"]:not([data-app="android"]) #coursePageView.is-all-days #roadmapContainer {
             display: grid !important;
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            grid-auto-rows: auto !important;
+            grid-template-rows: none !important;
+            grid-auto-rows: max-content !important;
+            grid-auto-flow: row !important;
             align-content: start !important;
+            align-items: start !important;
             justify-items: stretch !important;
             gap: 0.65rem !important;
             width: 100% !important;
             height: auto !important;
+            max-height: none !important;
+            flex: 1 1 auto !important;
             min-height: 0 !important;
             padding: 0.15rem 0.7rem 1.25rem !important;
             box-sizing: border-box;
+            container-type: inline-size;
             overflow-x: hidden !important;
             overflow-y: auto !important;
         }
@@ -13525,8 +13531,10 @@
             aspect-ratio: 1 / 1;
             width: 100% !important;
             height: auto !important;
-            min-height: 0 !important;
+            min-height: calc((100cqi - 0.65rem) / 2) !important;
             max-height: none !important;
+            align-self: start !important;
+            position: relative !important;
             margin: 0 !important;
             padding: 0.55rem 0.55rem 0.45rem !important;
             box-sizing: border-box;
