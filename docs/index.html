@@ -7979,6 +7979,7 @@
                 this.bindAppHistory();
                 this.syncInputModeUI();
                 this.paintLoggedInChrome();
+                this.bindPhoneLoginControls();
                 if (!this._compactNavBound) {
                     this._compactNavBound = true;
                     window.addEventListener('resize', () => this.paintAccount());
@@ -10834,8 +10835,32 @@
 
             showLoginError(message) {
                 const el = document.getElementById('phoneLoginError');
+                if (!el) {
+                    if (message) console.warn('Login:', message);
+                    return;
+                }
                 el.textContent = message || '';
                 el.classList.toggle('hidden', !message);
+            },
+
+            bindPhoneLoginControls() {
+                if (this._phoneLoginBound) return;
+                this._phoneLoginBound = true;
+                const sendBtn = document.getElementById('phoneLoginSendBtn');
+                const verifyBtn = document.getElementById('phoneLoginVerifyBtn');
+                const resendBtn = document.getElementById('phoneLoginResendBtn');
+                const mobile = document.getElementById('phoneLoginMobile');
+                if (sendBtn) sendBtn.addEventListener('click', () => this.sendPhoneOtp());
+                if (verifyBtn) verifyBtn.addEventListener('click', () => this.verifyPhoneOtp());
+                if (resendBtn) resendBtn.addEventListener('click', () => this.sendPhoneOtp(true));
+                if (mobile) {
+                    mobile.addEventListener('keydown', (event) => {
+                        if (event.key === 'Enter') {
+                            event.preventDefault();
+                            this.sendPhoneOtp();
+                        }
+                    });
+                }
             },
 
             paintAccount() {
@@ -13052,6 +13077,8 @@
                 this.closeResetModal();
             }
         };
+
+        window.app = app;
 
         window.onload = async function () {
             if (window.AccountSync && AccountSync.ready) {
