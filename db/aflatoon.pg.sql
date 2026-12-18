@@ -53,9 +53,16 @@ CREATE TABLE IF NOT EXISTS aflatoon.accounts (
   google_sub TEXT NOT NULL UNIQUE,
   email TEXT NOT NULL,
   name TEXT NOT NULL DEFAULT '',
+  phone TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
+
+ALTER TABLE aflatoon.accounts ADD COLUMN IF NOT EXISTS phone TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_aflatoon_accounts_phone
+  ON aflatoon.accounts (phone)
+  WHERE phone IS NOT NULL AND phone <> '';
 
 CREATE TABLE IF NOT EXISTS aflatoon.focus_temp_codes (
   account_id TEXT PRIMARY KEY REFERENCES aflatoon.accounts(id) ON DELETE CASCADE,
