@@ -126,6 +126,26 @@ async function handleApi(req, res) {
     sendJson(res, 200, {
       email: account.email,
       name: account.name,
+      phone: account.phone || "",
+      pinHash: account.pinHash,
+      progress: account.progress,
+    }, { "Set-Cookie": aflatoonCookie(account.token, SESSION_SECONDS, secure) });
+    return;
+  }
+  if (req.method === "POST" && route === "/api/aflatoon/otp/send") {
+    const body = await readBody(req);
+    await aflatoonDb.sendOtpFlow(body.phone);
+    sendJson(res, 200, { ok: true });
+    return;
+  }
+  if (req.method === "POST" && route === "/api/aflatoon/otp/verify") {
+    const body = await readBody(req);
+    const account = await aflatoonDb.verifyOtpAndLogin(body.phone, body.code);
+    if (account.isNew) await email.notifyNewSignup(account);
+    sendJson(res, 200, {
+      email: account.email,
+      name: account.name,
+      phone: account.phone || "",
       pinHash: account.pinHash,
       progress: account.progress,
     }, { "Set-Cookie": aflatoonCookie(account.token, SESSION_SECONDS, secure) });
@@ -139,15 +159,21 @@ async function handleApi(req, res) {
   if (req.method === "GET" && route === "/api/aflatoon/me") {
     const account = await aflatoonDb.accountFromToken(readCookie(req, "aflatoon_session"));
     if (!account) {
-      sendJson(res, 200, { email: "", name: "", pinHash: "", progress: null });
+      sendJson(res, 200, { email: "", name: "", phone: "", pinHash: "", progress: null });
       return;
     }
-    sendJson(res, 200, { email: account.email, name: account.name, pinHash: account.pinHash, progress: account.progress });
+    sendJson(res, 200, {
+      email: account.email,
+      name: account.name,
+      phone: account.phone || "",
+      pinHash: account.pinHash,
+      progress: account.progress,
+    });
     return;
   }
   if (req.method === "PUT" && route === "/api/aflatoon/progress") {
     const account = await aflatoonDb.accountFromToken(readCookie(req, "aflatoon_session"));
-    if (!account) throw new aflatoonDb.HttpError(401, "Log in with Google to save course progress.");
+    if (!account) throw new aflatoonDb.HttpError(401, "Log in to save course progress.");
     const body = await readBody(req);
     await aflatoonDb.saveCourseProgress(account.id, body.state);
     sendJson(res, 200, { ok: true });
@@ -155,7 +181,7 @@ async function handleApi(req, res) {
   }
   if (req.method === "PUT" && route === "/api/aflatoon/focus-pin") {
     const account = await aflatoonDb.accountFromToken(readCookie(req, "aflatoon_session"));
-    if (!account) throw new aflatoonDb.HttpError(401, "Log in with Google to save the focus code.");
+    if (!account) throw new aflatoonDb.HttpError(401, "Log in to save the focus code.");
     const body = await readBody(req);
     await aflatoonDb.saveFocusPasscode(account.id, body.pinHash);
     sendJson(res, 200, { ok: true });

@@ -4,6 +4,7 @@ const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
 const { HttpError } = require("./http-error");
+const { sendLoginCode } = require("./sms");
 
 const SCHEMA_PATH = path.join(__dirname, "..", "db", "aflatoon.pg.sql");
 
@@ -122,6 +123,137 @@ async function one(sql, params) {
   return result.rows[0] || null;
 }
 
+const OTP_TTL_MS = 5 * 60 * 1000;
+const OTP_RESEND_MS = 60 * 1000;
+const OTP_MAX_SENDS_PER_HOUR = 8;
+const OTP_MAX_ATTEMPTS = 8;
+
+function normalizeIndianPhone(input) {
+  const digits = String(input || "").replace(/\D/g, "");
+  if (digits.length === 10 && /^[6-9]/.test(digits)) return "91" + digits;
+  if (digits.length === 12 && digits.startsWith("91") && /^91[6-9]/.test(digits)) return digits;
+  if (digits.length === 11 && digits.startsWith("0")) {
+    const rest = digits.slice(1);
+    if (rest.length === 10 && /^[6-9]/.test(rest)) return "91" + rest;
+  }
+  throw new HttpError(400, "Enter a valid 10-digit Indian mobile number.");
+}
+
+function hashOtpCode(code) {
+  return crypto.createHash("sha256").update("aflatoon-otp:" + String(code || "")).digest("hex");
+}
+
+function makeOtpCode() {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+function googleSubForPhone(phone) {
+  return "phone:" + phone;
+}
+
+async function assertOtpSendAllowed(phone) {
+  const stamp = now();
+  const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const recent = await one(
+    "SELECT sent_at FROM aflatoon.phone_otp_sends WHERE phone = $1 ORDER BY sent_at DESC LIMIT 1",
+    [phone]
+  );
+  if (recent && recent.sent_at) {
+    const ageMs = Date.now() - Date.parse(recent.sent_at);
+    if (Number.isFinite(ageMs) && ageMs < OTP_RESEND_MS) {
+      throw new HttpError(429, "Wait a moment before requesting another code.");
+    }
+  }
+  const counted = await one(
+    "SELECT COUNT(*)::int AS n FROM aflatoon.phone_otp_sends WHERE phone = $1 AND sent_at > $2",
+    [phone, hourAgo]
+  );
+  if (counted && counted.n >= OTP_MAX_SENDS_PER_HOUR) {
+    throw new HttpError(429, "Too many codes were sent to this number. Try again later.");
+  }
+  await query("INSERT INTO aflatoon.phone_otp_sends (id, phone, sent_at) VALUES ($1, $2, $3)", [id("os"), phone, stamp]);
+}
+
+async function issueSession(accountId) {
+  const stamp = now();
+  const token = crypto.randomBytes(24).toString("hex");
+  await query(
+    "INSERT INTO aflatoon.phone_sessions (token, account_id, created_at, expires_at) VALUES ($1, $2, $3, $4)",
+    [token, accountId, stamp, expiresAt()]
+  );
+  return token;
+}
+
+async function loginPayload(accountId, profile) {
+  const extras = await accountExtras(accountId);
+  const token = await issueSession(accountId);
+  return {
+    token: token,
+    email: profile.email || "",
+    name: profile.name || "",
+    phone: profile.phone || "",
+    pinHash: extras.pinHash,
+    progress: extras.progress,
+  };
+}
+
+async function sendOtpFlow(rawPhone) {
+  const phone = normalizeIndianPhone(rawPhone);
+  await assertOtpSendAllowed(phone);
+  const code = makeOtpCode();
+  const stamp = now();
+  const expires = new Date(Date.now() + OTP_TTL_MS).toISOString();
+  await query(
+    `INSERT INTO aflatoon.phone_otps (phone, code_hash, expires_at, attempts, sent_at)
+     VALUES ($1, $2, $3, 0, $4)
+     ON CONFLICT (phone) DO UPDATE
+       SET code_hash = EXCLUDED.code_hash, expires_at = EXCLUDED.expires_at, attempts = 0, sent_at = EXCLUDED.sent_at`,
+    [phone, hashOtpCode(code), expires, stamp]
+  );
+  await sendLoginCode(phone, code);
+  return { ok: true };
+}
+
+async function verifyOtpAndLogin(rawPhone, rawCode) {
+  const phone = normalizeIndianPhone(rawPhone);
+  const code = String(rawCode || "").trim();
+  if (!/^\d{6}$/.test(code)) throw new HttpError(400, "Enter the 6-digit code from your text message.");
+  const row = await one(
+    "SELECT code_hash, expires_at, attempts FROM aflatoon.phone_otps WHERE phone = $1",
+    [phone]
+  );
+  if (!row) throw new HttpError(400, "No code is waiting for this number. Tap Send OTP first.");
+  if (Date.parse(row.expires_at) <= Date.now()) {
+    await query("DELETE FROM aflatoon.phone_otps WHERE phone = $1", [phone]);
+    throw new HttpError(400, "That code has expired. Request a new OTP.");
+  }
+  if (row.attempts >= OTP_MAX_ATTEMPTS) {
+    throw new HttpError(429, "Too many wrong tries. Request a new OTP.");
+  }
+  if (row.code_hash !== hashOtpCode(code)) {
+    await query("UPDATE aflatoon.phone_otps SET attempts = attempts + 1 WHERE phone = $1", [phone]);
+    throw new HttpError(400, "That code is not right. Check the text message and try again.");
+  }
+  await query("DELETE FROM aflatoon.phone_otps WHERE phone = $1", [phone]);
+  const stamp = now();
+  let account = await one("SELECT id, email, name, phone FROM aflatoon.accounts WHERE phone = $1", [phone]);
+  let isNew = false;
+  if (!account) {
+    const accountId = id("ph");
+    const sub = googleSubForPhone(phone);
+    await query(
+      "INSERT INTO aflatoon.accounts (id, google_sub, email, name, phone, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+      [accountId, sub, "", "", phone, stamp, stamp]
+    );
+    account = { id: accountId, email: "", name: "", phone: phone };
+    isNew = true;
+  } else {
+    await query("UPDATE aflatoon.accounts SET updated_at = $1 WHERE id = $2", [stamp, account.id]);
+  }
+  const payload = await loginPayload(account.id, account);
+  return Object.assign(payload, { isNew: isNew });
+}
+
 async function loginWithGoogle(profile) {
   const sub = String(profile.sub || "").trim();
   const email = String(profile.email || "").trim().toLowerCase();
@@ -130,7 +262,7 @@ async function loginWithGoogle(profile) {
     throw new HttpError(400, "Google did not return an account email.");
   }
   const stamp = now();
-  let account = await one("SELECT id FROM aflatoon.accounts WHERE google_sub = $1", [sub]);
+  let account = await one("SELECT id, phone FROM aflatoon.accounts WHERE google_sub = $1", [sub]);
   let isNew = false;
   if (!account) {
     const accountId = id("gg");
@@ -138,7 +270,7 @@ async function loginWithGoogle(profile) {
       "INSERT INTO aflatoon.accounts (id, google_sub, email, name, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6)",
       [accountId, sub, email, name, stamp, stamp]
     );
-    account = { id: accountId };
+    account = { id: accountId, phone: "" };
     isNew = true;
   } else {
     await query(
@@ -146,13 +278,8 @@ async function loginWithGoogle(profile) {
       [email, name, stamp, account.id]
     );
   }
-  const token = crypto.randomBytes(24).toString("hex");
-  await query(
-    "INSERT INTO aflatoon.phone_sessions (token, account_id, created_at, expires_at) VALUES ($1, $2, $3, $4)",
-    [token, account.id, stamp, expiresAt()]
-  );
-  const extras = await accountExtras(account.id);
-  return { token: token, email: email, name: name, isNew: isNew, pinHash: extras.pinHash, progress: extras.progress };
+  const payload = await loginPayload(account.id, { email: email, name: name, phone: account.phone || "" });
+  return Object.assign(payload, { isNew: isNew });
 }
 
 function safeProgress(payload) {
@@ -176,7 +303,7 @@ async function accountExtras(accountId) {
 async function accountFromToken(token) {
   if (!token) return null;
   const row = await one(
-    `SELECT a.id, a.email, a.name
+    `SELECT a.id, a.email, a.name, a.phone
      FROM aflatoon.phone_sessions s
      JOIN aflatoon.accounts a ON a.id = s.account_id
      WHERE s.token = $1 AND s.expires_at > $2`,
@@ -184,7 +311,14 @@ async function accountFromToken(token) {
   );
   if (!row) return null;
   const extras = await accountExtras(row.id);
-  return { id: row.id, email: row.email, name: row.name, pinHash: extras.pinHash, progress: extras.progress };
+  return {
+    id: row.id,
+    email: row.email,
+    name: row.name,
+    phone: row.phone || "",
+    pinHash: extras.pinHash,
+    progress: extras.progress,
+  };
 }
 
 async function deletePhoneSession(token) {
@@ -270,7 +404,10 @@ async function saveCourseProgress(accountId, state) {
 module.exports = {
   HttpError,
   ready,
+  normalizeIndianPhone,
   loginWithGoogle,
+  sendOtpFlow,
+  verifyOtpAndLogin,
   accountFromToken,
   deletePhoneSession,
   saveFocusPasscode,
