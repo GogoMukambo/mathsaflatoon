@@ -187,6 +187,28 @@ async function handleApi(req, res) {
     sendJson(res, 200, { ok: true });
     return;
   }
+  if (req.method === "POST" && route === "/api/evaluation-enquiries") {
+    const body = await readBody(req);
+    const enquiry = await aflatoonDb.saveEvaluationEnquiry(body);
+    sendJson(res, 200, { ok: true, id: enquiry.id });
+    return;
+  }
+  if (req.method === "GET" && route === "/api/admin/evaluation-enquiries") {
+    await aflatoonDb.requireAdminFromToken(readCookie(req, "aflatoon_session"));
+    sendJson(res, 200, await aflatoonDb.listEvaluationEnquiries());
+    return;
+  }
+  if (req.method === "POST" && route === "/api/admin/evaluation-enquiries/mark-seen") {
+    await aflatoonDb.requireAdminFromToken(readCookie(req, "aflatoon_session"));
+    sendJson(res, 200, await aflatoonDb.markAllEvaluationEnquiriesSeen());
+    return;
+  }
+  const markEnquirySeen = route.match(/^\/api\/admin\/evaluation-enquiries\/([^/]+)\/mark-seen$/);
+  if (req.method === "POST" && markEnquirySeen) {
+    await aflatoonDb.requireAdminFromToken(readCookie(req, "aflatoon_session"));
+    sendJson(res, 200, await aflatoonDb.markEvaluationEnquirySeen(markEnquirySeen[1]));
+    return;
+  }
   sendJson(res, 404, { error: "Not found." });
 }
 

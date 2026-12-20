@@ -253,6 +253,28 @@ async function handlePaymentsVerifyPost(req, res) {
   });
 }
 
+async function handleEvaluationEnquiryPost(req, res) {
+  await withAflatoon(req, res, async () => {
+    const body = requestBody(req);
+    const enquiry = await aflatoonDb.saveEvaluationEnquiry(body);
+    json(res, 200, { ok: true, id: enquiry.id });
+  });
+}
+
+async function handleAdminEvaluationEnquiriesGet(req, res) {
+  await withAflatoon(req, res, async () => {
+    await aflatoonDb.requireAdminFromToken(readCookie(req, "aflatoon_session"));
+    json(res, 200, await aflatoonDb.listEvaluationEnquiries());
+  });
+}
+
+async function handleAdminEvaluationEnquiriesMarkSeenPost(req, res) {
+  await withAflatoon(req, res, async () => {
+    await aflatoonDb.requireAdminFromToken(readCookie(req, "aflatoon_session"));
+    json(res, 200, await aflatoonDb.markAllEvaluationEnquiriesSeen());
+  });
+}
+
 module.exports = {
   handleGooglePost,
   handleOtpSendPost,
@@ -265,4 +287,7 @@ module.exports = {
   handlePaymentsConfigGet,
   handlePaymentsCreateOrderPost,
   handlePaymentsVerifyPost,
+  handleEvaluationEnquiryPost,
+  handleAdminEvaluationEnquiriesGet,
+  handleAdminEvaluationEnquiriesMarkSeenPost,
 };

@@ -401,6 +401,93 @@ async function saveCourseProgress(accountId, state) {
   );
 }
 
+function adminEmails() {
+  const raw = process.env.ADMIN_EMAILS || "rupeshchandwani@gmail.com";
+  return new Set(raw.split(",").map((item) => item.trim().toLowerCase()).filter(Boolean));
+}
+
+function isAdminEmail(email) {
+  return adminEmails().has(String(email || "").trim().toLowerCase());
+}
+
+function clip(value, max) {
+  return String(value || "").trim().slice(0, max);
+}
+
+function mapEvaluationEnquiry(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    parentName: row.parent_name,
+    phone: row.phone,
+    email: row.email || "",
+    childName: row.child_name || "",
+    childGrade: row.child_grade,
+    board: row.board,
+    notes: row.notes || "",
+    status: row.status || "new",
+    createdAt: row.created_at,
+  };
+}
+
+async function saveEvaluationEnquiry(details) {
+  const board = clip(details.board, 20);
+  if (board !== "CBSE" && board !== "IGCSE") throw new HttpError(400, "Select CBSE or IGCSE.");
+  const parentName = clip(details.parentName, 120);
+  const phoneDigits = String(details.phone || "").replace(/\D/g, "");
+  const childName = clip(details.childName, 120);
+  const childGrade = clip(details.childGrade, 40);
+  const notes = clip(details.notes, 2000);
+  const emailRaw = String(details.email || "").trim().toLowerCase();
+  const email =
+    emailRaw && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailRaw) ? emailRaw.slice(0, 120) : "";
+  if (!parentName) throw new HttpError(400, "Enter the parent's name.");
+  if (!childName) throw new HttpError(400, "Enter the child's name.");
+  if (!childGrade) throw new HttpError(400, "Select the child's grade or year.");
+  if (!/^[6-9]\d{9}$/.test(phoneDigits)) throw new HttpError(400, "Enter a valid 10-digit mobile number.");
+  if (emailRaw && !email) throw new HttpError(400, "Enter a valid email address or leave it blank.");
+  const enquiryId = id("enq_");
+  const stamp = now();
+  await query(
+    `INSERT INTO aflatoon.evaluation_enquiries (
+      id, parent_name, phone, email, child_name, child_grade, board, notes, status, created_at
+    ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'new', $9)`,
+    [enquiryId, parentName, phoneDigits, email, childName, childGrade, board, notes, stamp]
+  );
+  return mapEvaluationEnquiry(
+    await one("SELECT * FROM aflatoon.evaluation_enquiries WHERE id = $1", [enquiryId])
+  );
+}
+
+async function listEvaluationEnquiries() {
+  const result = await query("SELECT * FROM aflatoon.evaluation_enquiries ORDER BY created_at DESC");
+  const enquiries = result.rows.map(mapEvaluationEnquiry);
+  const newCount = enquiries.filter((row) => row.status === "new").length;
+  return { enquiries, newCount };
+}
+
+async function markEvaluationEnquirySeen(enquiryId) {
+  const row = await one("SELECT id FROM aflatoon.evaluation_enquiries WHERE id = $1", [clip(enquiryId, 80)]);
+  if (!row) throw new HttpError(404, "That enquiry was not found.");
+  await query(
+    "UPDATE aflatoon.evaluation_enquiries SET status = 'seen' WHERE id = $1 AND status = 'new'",
+    [row.id]
+  );
+  return listEvaluationEnquiries();
+}
+
+async function markAllEvaluationEnquiriesSeen() {
+  await query("UPDATE aflatoon.evaluation_enquiries SET status = 'seen' WHERE status = 'new'");
+  return listEvaluationEnquiries();
+}
+
+async function requireAdminFromToken(token) {
+  const account = await accountFromToken(token);
+  if (!account || !account.email) throw new HttpError(401, "Please sign in first.");
+  if (!isAdminEmail(account.email)) throw new HttpError(403, "Admin access only.");
+  return account;
+}
+
 module.exports = {
   HttpError,
   ready,
@@ -414,4 +501,10 @@ module.exports = {
   createFocusTempCode,
   consumeFocusTempCode,
   saveCourseProgress,
+  isAdminEmail,
+  saveEvaluationEnquiry,
+  listEvaluationEnquiries,
+  markEvaluationEnquirySeen,
+  markAllEvaluationEnquiriesSeen,
+  requireAdminFromToken,
 };
