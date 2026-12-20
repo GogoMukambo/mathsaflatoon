@@ -3,6 +3,11 @@
   "buildCommand": "",
   "installCommand": "npm install",
   "outputDirectory": "docs",
+  "rewrites": [
+    { "source": "/api/aflatoon/otp/send", "destination": "/api/aflatoon/otp" },
+    { "source": "/api/aflatoon/otp/verify", "destination": "/api/aflatoon/otp" },
+    { "source": "/api/admin/evaluation-enquiries/mark-seen", "destination": "/api/admin/evaluation-enquiries" }
+  ],
   "functions": {
     "api/**/*.js": {
       "memory": 512,
