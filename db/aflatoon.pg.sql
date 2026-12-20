@@ -53,15 +53,35 @@ CREATE TABLE IF NOT EXISTS aflatoon.accounts (
   google_sub TEXT NOT NULL UNIQUE,
   email TEXT NOT NULL,
   name TEXT NOT NULL DEFAULT '',
+  phone TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
+
+ALTER TABLE aflatoon.accounts ADD COLUMN IF NOT EXISTS phone TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS aflatoon_accounts_phone_uidx
+  ON aflatoon.accounts (phone)
+  WHERE phone IS NOT NULL AND phone <> '';
 
 CREATE TABLE IF NOT EXISTS aflatoon.focus_temp_codes (
   account_id TEXT PRIMARY KEY REFERENCES aflatoon.accounts(id) ON DELETE CASCADE,
   code_hash TEXT NOT NULL,
   expires_at TEXT NOT NULL,
   sent_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS aflatoon.evaluation_enquiries (
+  id TEXT PRIMARY KEY,
+  parent_name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  email TEXT NOT NULL DEFAULT '',
+  child_name TEXT NOT NULL DEFAULT '',
+  child_grade TEXT NOT NULL,
+  board TEXT NOT NULL CHECK (board IN ('CBSE', 'IGCSE')),
+  notes TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'new',
+  created_at TEXT NOT NULL
 );
 
 -- Existing session, focus, and progress rows pointed at phone accounts.
@@ -120,7 +140,7 @@ BEGIN
         'REVOKE ALL ON TABLE
           aflatoon.accounts, aflatoon.phone_accounts, aflatoon.phone_sessions, aflatoon.phone_otps,
           aflatoon.phone_otp_sends, aflatoon.focus_passcodes, aflatoon.focus_temp_codes,
-          aflatoon.course_progress
+          aflatoon.course_progress, aflatoon.evaluation_enquiries
         FROM %I',
         role_name
       );
